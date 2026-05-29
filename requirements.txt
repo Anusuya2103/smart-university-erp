@@ -1,0 +1,8 @@
+flask
+flask-cors
+oracledb
+python-dotenv
+pandas
+numpy
+scikit-learn
+pytest

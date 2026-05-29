@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - University Management System</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="avatar" id="avatarInitials">S</div>
+                <h2>Student Portal</h2>
+                <p id="sidebarName">Loading...</p>
+                <span class="roll-badge" id="sidebarRoll"></span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#overview" class="active" data-section="overview">📊 Overview</a>
+                <a href="#results" data-section="results">📝 My Results</a>
+                <a href="#transcript" data-section="transcript">📜 Transcript</a>
+                <a href="#fees" data-section="fees">💰 My Fees</a>
+                <a href="#timetable" data-section="timetable">📅 Timetable</a>
+                <a href="#library" data-section="library">📖 Library</a>
+                <a href="#clubs" data-section="clubs">🏆 Clubs</a>
+                <a href="#achievements" data-section="achievements">🥇 Achievements</a>
+                <a href="#events" data-section="events">🎉 Events</a>
+                <a href="#grievances" data-section="grievances">📢 Grievances</a>
+                <a href="#transport" data-section="transport">🚌 Bus Transport</a>
+                <a href="#medical" data-section="medical">🏥 Medical</a>
+                <a href="#counselling" data-section="counselling">🎓 My Admission</a>
+                <a href="../index.html" onclick="sessionStorage.clear();" class="logout-link">🚪 Logout</a>
+            </nav>
+        </div>
+
+        <div class="main-content">
+            <!-- Overview -->
+            <section id="overview">
+                <div class="page-header">
+                    <h1>Welcome back, <span id="welcomeName">Student</span> 👋</h1>
+                    <p class="subtitle">Academic Year 2025-26</p>
+                </div>
+                <div class="stats-container">
+                    <div class="stat-card blue">
+                        <div class="stat-icon">📚</div>
+                        <h3>Enrolled Courses</h3>
+                        <div class="value" id="enrolledCourses">-</div>
+                    </div>
+                    <div class="stat-card green">
+                        <div class="stat-icon">🎯</div>
+                        <h3>CGPA</h3>
+                        <div class="value" id="cgpaDisplay">-</div>
+                    </div>
+                    <div class="stat-card orange">
+                        <div class="stat-icon">💳</div>
+                        <h3>Pending Fees</h3>
+                        <div class="value" id="pendingFees">-</div>
+                    </div>
+                    <div class="stat-card purple">
+                        <div class="stat-icon">🎓</div>
+                        <h3>Credits Earned</h3>
+                        <div class="value" id="creditsEarned">-</div>
+                    </div>
+                    <div class="stat-card blue">
+                        <div class="stat-icon">⚠️</div>
+                        <h3>Active Arrears</h3>
+                        <div class="value" id="activeArrears">-</div>
+                    </div>
+                    <div class="stat-card green">
+                        <div class="stat-icon">🏆</div>
+                        <h3>Clubs Joined</h3>
+                        <div class="value" id="clubsJoined">-</div>
+                    </div>
+                </div>                <div class="table-container">
+                    <h2>My Profile</h2>
+                    <table>
+                        <thead><tr><th>Roll No</th><th>Name</th><th>Department</th><th>Semester</th><th>Year of Join</th><th>Status</th></tr></thead>
+                        <tbody id="studentInfo"><tr><td colspan="6" class="loading">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+                <div class="table-container">
+                    <h2>Recent Results</h2>
+                    <table>
+                        <thead><tr><th>Course</th><th>Exam Type</th><th>Marks</th><th>Grade</th><th>Date</th></tr></thead>
+                        <tbody id="recentResultsOverview"><tr><td colspan="5" class="loading">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+                <div class="info-grid" id="tutorCard"></div>
+            </section>
+
+            <!-- Achievements -->
+            <section id="achievements" class="hidden">
+                <div class="page-header"><h1>🥇 My Achievements</h1><p class="subtitle">Academic, technical, sports, cultural and research achievements</p></div>
+                <div class="stats-container" id="achieveSummaryCards"></div>
+                <div class="table-container">
+                    <table>
+                        <thead><tr><th>Category</th><th>Title</th><th>Level</th><th>Position</th><th>Date</th><th>Prize</th></tr></thead>
+                        <tbody id="achievementsTable"><tr><td colspan="6" class="loading">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+            <section id="results" class="hidden">
+                <div class="page-header">
+                    <h1>📝 My Results</h1>
+                    <p class="subtitle">All exam results across semesters</p>
+                </div>
+                <div id="resultsSummaryCards" class="stats-container"></div>
+                <div class="table-container">
+                    <h2>Detailed Results</h2>
+                    <table>
+                        <thead><tr><th>Course Code</th><th>Course Name</th><th>Credits</th><th>Exam Type</th><th>Marks</th><th>Max</th><th>%</th><th>Grade</th><th>Semester</th></tr></thead>
+                        <tbody id="resultsTable"><tr><td colspan="9" class="loading">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Full Transcript -->
+            <section id="transcript" class="hidden">
+                <div class="page-header">
+                    <h1>📜 Academic Transcript</h1>
+                    <p class="subtitle">Semester-wise performance with internal + external marks, SGPA and CGPA</p>
+                </div>
+                <div class="stats-container" id="transcriptSummaryCards"></div>
+                <div id="transcriptContent"></div>
+                <div class="table-container">
+                    <h2>Arrear Status</h2>
+                    <table>
+                        <thead><tr><th>Course</th><th>Failed Sem</th><th>Attempt No</th><th>Status</th><th>Cleared Marks</th></tr></thead>
+                        <tbody id="arrearTable"><tr><td colspan="5" class="loading">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+                <div class="table-container">
+                    <h2>Graduation Eligibility</h2>
+                    <div id="graduationStatus" style="padding:20px;"></div>
+                </div>
+            </section>
+
+            <!-- Clubs -->
+            <section id="clubs" class="hidden">
+                <div class="page-header">
+                    <h1>🏆 Clubs & Activities</h1>
+                    <p class="subtitle">Your club memberships and all available clubs</p>
+                </div>
+                <div class="table-container">
+                    <h2>My Club Memberships</h2>
+                    <table>
+                        <thead><tr><th>Club</th><th>Type</th><th>Role</th><th>Joined</th><th>Schedule</th><th>Achievements</th></tr></thead>
+                        <tbody id="myClubsTable"><tr><td colspan="6" class="loading">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+                <div class="table-container">
+                    <h2>All Clubs — Join Now</h2>
+                    <table>
+                        <thead><tr><th>Club</th><th>Type</th><th>Coordinator</th><th>Members</th><th>Schedule</th><th>Action</th></tr></thead>
+                        <tbody id="allClubsTable"><tr><td colspan="6" class="loading">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Fees -->
+            <section id="fees" class="hidden">
+                <div class="page-header">
+                    <h1>💰 My Fees</h1>
+                    <p class="subtitle">Fee payment status and history</p>
+                </div>
+                <div id="feesSummaryCards" class="stats-container"></div>
+                <div class="table-container">
+                    <h2>Fee Details</h2>
+                    <table>
+                        <thead><tr><th>Fee Type</th><th>Amount</th><th>Due Date</th><th>Paid Date</th><th>Academic Year</th><th>Status</th></tr></thead>
+                        <tbody id="feesTable"><tr><td colspan="6" class="loading">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Timetable -->
+            <section id="timetable" class="hidden">
+                <div class="page-header">
+                    <h1>📅 My Timetable</h1>
+                    <p class="subtitle">Weekly class schedule</p>
+                </div>
+                <div class="table-container">
+                    <h2>Class Schedule</h2>
+                    <table>
+                        <thead><tr><th>Day</th><th>Course Code</th><th>Course Name</th><th>Room</th><th>Start</th><th>End</th></tr></thead>
+                        <tbody id="timetableTable"><tr><td colspan="6" class="loading">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Library -->
+            <section id="library" class="hidden">
+                <div class="page-header"><h1>📖 Library</h1><p class="subtitle">Borrowed books and transactions</p></div>
+                <div class="table-container">
+                    <table>
+                        <thead><tr><th>Book Title</th><th>Author</th><th>Issue Date</th><th>Due Date</th><th>Return Date</th><th>Fine</th><th>Status</th></tr></thead>
+                        <tbody id="libraryTable"><tr><td colspan="7" class="loading">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Events -->
+            <section id="events" class="hidden">
+                <div class="page-header"><h1>🎉 Events & Activities</h1><p class="subtitle">Upcoming events and your registrations</p></div>
+                <div class="table-container">
+                    <h2>All Events</h2>
+                    <table>
+                        <thead><tr><th>Event</th><th>Type</th><th>Date</th><th>Venue</th><th>Registrations</th><th>Action</th></tr></thead>
+                        <tbody id="eventsTable"><tr><td colspan="6" class="loading">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+                <div class="table-container">
+                    <h2>My Registrations</h2>
+                    <table>
+                        <thead><tr><th>Event</th><th>Type</th><th>Date</th><th>Status</th></tr></thead>
+                        <tbody id="myEventsTable"><tr><td colspan="4" class="loading">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Grievances -->
+            <section id="grievances" class="hidden">
+                <div class="page-header"><h1>📢 Grievances</h1><p class="subtitle">File and track your complaints</p></div>
+                <div class="form-card">
+                    <h2>File New Grievance</h2>
+                    <form id="grievanceForm">
+                        <div class="form-row">
+                            <div class="form-group"><label>Category</label>
+                                <select id="gCategory" required>
+                                    <option value="">-- Select --</option>
+                                    <option value="academic">Academic</option>
+                                    <option value="hostel">Hostel</option>
+                                    <option value="fees">Fees</option>
+                                    <option value="faculty">Faculty</option>
+                                    <option value="infrastructure">Infrastructure</option>
+                                </select>
+                            </div>
+                            <div class="form-group"><label>Priority</label>
+                                <select id="gPriority">
+                                    <option value="low">Low</option>
+                                    <option value="medium" selected>Medium</option>
+                                    <option value="high">High</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group"><label>Subject</label><input type="text" id="gSubject" required placeholder="Brief subject"></div>
+                        <div class="form-group"><label>Description</label><textarea id="gDesc" rows="3" required placeholder="Describe your issue in detail..." style="width:100%;padding:10px;border:1px solid #ddd;border-radius:5px;"></textarea></div>
+                        <button type="submit" class="btn btn-primary">Submit Grievance</button>
+                    </form>
+                    <div id="grievanceMsg" class="mt-20"></div>
+                </div>
+                <div class="table-container">
+                    <h2>My Grievances</h2>
+                    <table>
+                        <thead><tr><th>Category</th><th>Subject</th><th>Filed</th><th>Priority</th><th>Status</th><th>Resolution</th></tr></thead>
+                        <tbody id="grievancesTable"><tr><td colspan="6" class="loading">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Transport -->
+            <section id="transport" class="hidden">
+                <div class="page-header"><h1>🚌 Bus Transport</h1><p class="subtitle">Your bus route and schedule</p></div>
+                <div id="busCard"></div>
+            </section>
+
+            <!-- Medical -->
+            <section id="medical" class="hidden">
+                <div class="page-header"><h1>🏥 Medical Records</h1><p class="subtitle">Your health visits and records</p></div>
+                <div class="table-container">
+                    <table>
+                        <thead><tr><th>Date</th><th>Complaint</th><th>Diagnosis</th><th>Treatment</th><th>Doctor</th><th>Follow-up</th></tr></thead>
+                        <tbody id="medicalTable"><tr><td colspan="6" class="loading">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Admission Details -->
+            <section id="counselling" class="hidden">                <div class="page-header"><h1>🎓 My Admission Details</h1><p class="subtitle">TNEA Admission — Quota, Rank, Documents</p></div>
+                <div id="admissionDetailsCard"></div>
+                <div class="table-container">
+                    <h2>Document Verification Status</h2>
+                    <table>
+                        <thead><tr><th>Document</th><th>Status</th><th>Verified Date</th><th>Remarks</th></tr></thead>
+                        <tbody id="admissionDocsTable"><tr><td colspan="4" class="loading">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script>
+        const STUDENT_ID = parseInt(sessionStorage.getItem('userId')) || 1001;
+        async function loadOverview() {
+            const [student, results, fees, cgpa, clubs] = await Promise.all([
+                getStudent(STUDENT_ID),
+                getStudentResults(STUDENT_ID),
+                getStudentFees(STUDENT_ID),
+                fetch(`http://localhost:5000/api/academics/cgpa/${STUDENT_ID}`).then(r=>r.json()),
+                fetch(`http://localhost:5000/api/academics/clubs/${STUDENT_ID}`).then(r=>r.json())
+            ]);
+            if (student) {
+                document.getElementById('welcomeName').textContent = student.first_name;
+                document.getElementById('sidebarName').textContent = student.first_name + ' ' + student.last_name;
+                document.getElementById('sidebarRoll').textContent = student.roll_no;
+                document.getElementById('avatarInitials').textContent = student.first_name[0] + student.last_name[0];
+                document.getElementById('studentInfo').innerHTML = `<tr>
+                    <td>${student.roll_no}</td>
+                    <td>${student.first_name} ${student.last_name}</td>
+                    <td>${student.dept_name}</td>
+                    <td>${student.semester}</td>
+                    <td>${student.year_of_join}</td>
+                    <td>${statusBadge(student.status)}</td>
+                </tr>`;
+            }
+            const finalResults = results.filter(r => r.exam_type === 'final');
+            document.getElementById('enrolledCourses').textContent = finalResults.length;
+            document.getElementById('cgpaDisplay').textContent = cgpa.cgpa || 'N/A';
+            document.getElementById('creditsEarned').textContent = `${cgpa.credits_earned||0}/${cgpa.required_credits||160}`;
+            document.getElementById('activeArrears').textContent = (cgpa.active_arrears||0) === 0 ? '✅ None' : cgpa.active_arrears;
+            document.getElementById('clubsJoined').textContent = clubs.length;
+            const pending = fees.filter(f => f.status !== 'paid');
+            document.getElementById('pendingFees').textContent = pending.length > 0 ? pending.length + ' due' : '✓ Clear';
+            document.getElementById('recentResultsOverview').innerHTML = results.slice(0,5).map(r => `<tr>
+                <td>${r.course_code} - ${r.course_name}</td>
+                <td><span class="badge badge-info">${r.exam_type}</span></td>
+                <td>${r.marks_obtained}/${r.max_marks}</td>
+                <td>${gradeBadge(r.grade)}</td>
+                <td>${formatDate(r.exam_date)}</td>
+            </tr>`).join('') || '<tr><td colspan="5" class="text-center">No results yet</td></tr>';
+            loadTutorCard();
+        }
+        async function loadResults() {
+            const results = await getStudentResults(STUDENT_ID);
+            if (!results.length) {
+                document.getElementById('resultsTable').innerHTML = '<tr><td colspan="9" class="text-center">No results found</td></tr>';
+                return;
+            }
+            const finals = results.filter(r => r.exam_type === 'final');
+            const passed = finals.filter(r => r.grade !== 'F').length;
+            const avg = finals.length ? (finals.reduce((s,r) => s + r.marks_obtained, 0) / finals.length).toFixed(1) : 0;
+            document.getElementById('resultsSummaryCards').innerHTML = `
+                <div class="stat-card green"><div class="stat-icon">✅</div><h3>Passed</h3><div class="value">${passed}/${finals.length}</div></div>
+                <div class="stat-card blue"><div class="stat-icon">📊</div><h3>Average</h3><div class="value">${avg}%</div></div>
+                <div class="stat-card orange"><div class="stat-icon">🏆</div><h3>Best Score</h3><div class="value">${finals.length ? Math.max(...finals.map(r=>r.marks_obtained)) : '-'}%</div></div>
+            `;
+            document.getElementById('resultsTable').innerHTML = results.map(r => `<tr>
+                <td><strong>${r.course_code}</strong></td>
+                <td>${r.course_name}</td>
+                <td>${r.credits}</td>
+                <td><span class="badge badge-info">${r.exam_type}</span></td>
+                <td>${r.marks_obtained}</td>
+                <td>${r.max_marks}</td>
+                <td>${((r.marks_obtained/r.max_marks)*100).toFixed(1)}%</td>
+                <td>${gradeBadge(r.grade)}</td>
+                <td>Sem ${r.semester}</td>
+            </tr>`).join('');
+        }
+
+        async function loadFees() {
+            const fees = await getStudentFees(STUDENT_ID);
+            if (!fees.length) {
+                document.getElementById('feesTable').innerHTML = '<tr><td colspan="6" class="text-center">No fee records found</td></tr>';
+                return;
+            }
+            const total = fees.reduce((s,f) => s + f.amount, 0);
+            const paid = fees.filter(f=>f.status==='paid').reduce((s,f) => s + f.amount, 0);
+            const due = fees.filter(f=>f.status!=='paid').reduce((s,f) => s + f.amount, 0);
+            document.getElementById('feesSummaryCards').innerHTML = `
+                <div class="stat-card blue"><div class="stat-icon">💰</div><h3>Total Fees</h3><div class="value">₹${formatNumber(total)}</div></div>
+                <div class="stat-card green"><div class="stat-icon">✅</div><h3>Paid</h3><div class="value">₹${formatNumber(paid)}</div></div>
+                <div class="stat-card orange"><div class="stat-icon">⚠️</div><h3>Outstanding</h3><div class="value">₹${formatNumber(due)}</div></div>
+            `;
+            document.getElementById('feesTable').innerHTML = fees.map(f => `<tr>
+                <td>${f.fee_type}</td>
+                <td><strong>₹${formatNumber(f.amount)}</strong></td>
+                <td>${formatDate(f.due_date)}</td>
+                <td>${f.paid_date ? formatDate(f.paid_date) : '-'}</td>
+                <td>${f.academic_year}</td>
+                <td>${statusBadge(f.status)}</td>
+            </tr>`).join('');
+        }
+
+        async function loadTimetable() {
+            const student = await getStudent(STUDENT_ID);
+            if (!student) return;
+            const tt = await getTimetable(student.semester);
+            if (!tt.length) {
+                document.getElementById('timetableTable').innerHTML = '<tr><td colspan="6" class="text-center">No timetable found for your semester</td></tr>';
+                return;
+            }
+            const days = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
+            // Build grid view
+            const byDay = {};
+            days.forEach(d => byDay[d] = []);
+            tt.forEach(t => { if (byDay[t.day_of_week]) byDay[t.day_of_week].push(t); });
+
+            // Render as visual grid
+            const timetableSection = document.getElementById('timetable');
+            const existingGrid = timetableSection.querySelector('.timetable-grid');
+            if (existingGrid) existingGrid.remove();
+
+            const grid = document.createElement('div');
+            grid.className = 'timetable-grid';
+            grid.innerHTML = `
+                <div class="tt-header">
+                    <div class="tt-time-col">Time</div>
+                    ${days.map(d=>`<div class="tt-day-col">${d}</div>`).join('')}
+                </div>
+                ${days.map(day => `
+                    <div class="tt-day-row">
+                        ${byDay[day].map(slot => `
+                            <div class="tt-slot ${slot.room_no.includes('LAB')?'tt-lab':'tt-theory'}">
+                                <div class="tt-time">${slot.start_time} – ${slot.end_time}</div>
+                                <div class="tt-course">${slot.course_code}</div>
+                                <div class="tt-name">${slot.course_name}</div>
+                                <div class="tt-faculty">${slot.faculty_name}</div>
+                                <div class="tt-room">📍 ${slot.room_no}</div>
+                            </div>
+                        `).join('') || '<div class="tt-free">Free</div>'}
+                    </div>
+                `).join('')}
+            `;
+
+            // Also fill the table for fallback
+            const sorted = tt.sort((a,b) => days.indexOf(a.day_of_week) - days.indexOf(b.day_of_week));
+            document.getElementById('timetableTable').innerHTML = sorted.map(t => `<tr>
+                <td><strong>${t.day_of_week}</strong></td>
+                <td>${t.course_code}</td>
+                <td>${t.course_name}</td>
+                <td><span class="badge ${t.room_no.includes('LAB')?'badge-aplus':'badge-info'}">${t.room_no}</span></td>
+                <td>${t.start_time}</td>
+                <td>${t.end_time}</td>
+            </tr>`).join('');
+
+            // Insert grid before table
+            const tableContainer = timetableSection.querySelector('.table-container');
+            timetableSection.insertBefore(grid, tableContainer);
+        }
+
+        document.querySelectorAll('.sidebar-nav a[data-section]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const section = this.getAttribute('data-section');
+                document.querySelectorAll('.sidebar-nav a').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+                document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
+                document.getElementById(section).classList.remove('hidden');
+                if (section === 'overview') loadOverview();
+                if (section === 'results') loadResults();
+                if (section === 'transcript') loadTranscript();
+                if (section === 'fees') loadFees();
+                if (section === 'timetable') loadTimetable();
+                if (section === 'library') loadLibrary();
+                if (section === 'clubs') loadClubs();
+                if (section === 'achievements') loadAchievements();
+                if (section === 'events') loadEvents();
+                if (section === 'grievances') loadGrievances();
+                if (section === 'transport') loadTransport();
+                if (section === 'medical') loadMedical();
+                if (section === 'counselling') loadAdmissionDetails();
+            });
+        });
+
+        async function loadLibrary() {
+            const res = await fetch(`http://localhost:5000/api/library/student/${STUDENT_ID}`);
+            const data = await res.json();
+            document.getElementById('libraryTable').innerHTML = data.length ?
+                data.map(b => `<tr>
+                    <td><strong>${b.book_title}</strong></td>
+                    <td>${b.author}</td>
+                    <td>${formatDate(b.issue_date)}</td>
+                    <td>${formatDate(b.due_date)}</td>
+                    <td>${b.return_date ? formatDate(b.return_date) : '-'}</td>
+                    <td>${b.fine_amount > 0 ? '<span class="badge badge-fail">₹'+b.fine_amount+'</span>' : '₹0'}</td>
+                    <td>${statusBadge(b.status)}</td>
+                </tr>`).join('') : '<tr><td colspan="7" class="text-center">No library transactions</td></tr>';
+        }
+
+        async function loadEvents() {
+            const [allEvents, myEvents] = await Promise.all([
+                fetch('http://localhost:5000/api/events/').then(r=>r.json()),
+                fetch(`http://localhost:5000/api/events/student/${STUDENT_ID}`).then(r=>r.json())
+            ]);
+            const myEventIds = myEvents.map(e => e.event_id);
+            document.getElementById('eventsTable').innerHTML = allEvents.map(e => `<tr>
+                <td><strong>${e.event_name}</strong></td>
+                <td><span class="badge badge-info">${e.event_type}</span></td>
+                <td>${formatDate(e.event_date)}</td>
+                <td>${e.venue}</td>
+                <td>${e.registered_count || 0}</td>
+                <td>${myEventIds.includes(e.event_id) ? '<span class="badge badge-pass">Registered</span>' :
+                    e.registration_open ? `<button class="btn btn-success" onclick="registerEvent(${e.event_id})">Register</button>` : '<span class="badge">Closed</span>'}</td>
+            </tr>`).join('') || '<tr><td colspan="6" class="text-center">No events</td></tr>';
+            document.getElementById('myEventsTable').innerHTML = myEvents.length ?
+                myEvents.map(e => `<tr>
+                    <td>${e.event_name}</td>
+                    <td><span class="badge badge-info">${e.event_type}</span></td>
+                    <td>${formatDate(e.event_date)}</td>
+                    <td>${statusBadge(e.reg_status)}</td>
+                </tr>`).join('') : '<tr><td colspan="4" class="text-center">No registrations yet</td></tr>';
+        }
+
+        async function registerEvent(eventId) {
+            const res = await fetch(`http://localhost:5000/api/events/${eventId}/register`, {
+                method: 'POST', headers: {'Content-Type':'application/json'},
+                body: JSON.stringify({student_id: STUDENT_ID})
+            });
+            const data = await res.json();
+            if (!data.error) loadEvents();
+            else alert(data.error);
+        }
+
+        async function loadGrievances() {
+            const res = await fetch(`http://localhost:5000/api/grievances/student/${STUDENT_ID}`);
+            const data = await res.json();
+            document.getElementById('grievancesTable').innerHTML = data.length ?
+                data.map(g => `<tr>
+                    <td><span class="badge badge-info">${g.category}</span></td>
+                    <td>${g.subject}</td>
+                    <td>${formatDate(g.filed_date)}</td>
+                    <td><span class="badge ${g.priority==='high'?'badge-fail':g.priority==='medium'?'badge-overdue':'badge-pass'}">${g.priority}</span></td>
+                    <td>${statusBadge(g.status)}</td>
+                    <td style="font-size:12px">${g.resolution || '-'}</td>
+                </tr>`).join('') : '<tr><td colspan="6" class="text-center">No grievances filed</td></tr>';
+        }
+
+        document.getElementById('grievanceForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const res = await fetch('http://localhost:5000/api/grievances/', {
+                method: 'POST', headers: {'Content-Type':'application/json'},
+                body: JSON.stringify({
+                    student_id: STUDENT_ID,
+                    category: document.getElementById('gCategory').value,
+                    subject: document.getElementById('gSubject').value,
+                    description: document.getElementById('gDesc').value,
+                    priority: document.getElementById('gPriority').value
+                })
+            });
+            const data = await res.json();
+            document.getElementById('grievanceMsg').innerHTML = data.error ?
+                `<div class="alert alert-danger">${data.error}</div>` :
+                `<div class="alert alert-success">${data.message}</div>`;
+            if (!data.error) { this.reset(); loadGrievances(); }
+        });
+
+        async function loadTransport() {
+            const data = await fetch(`http://localhost:5000/api/transport/student/${STUDENT_ID}`).then(r=>r.json());
+            if (!data || !data.route_name) {
+                document.getElementById('busCard').innerHTML = '<div class="alert alert-info">No bus allocation found. You may be a day scholar without bus facility or a hostel resident.</div>';
+                return;
+            }
+            document.getElementById('busCard').innerHTML = `
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3>🚌 Your Bus Route</h3>
+                        <p><strong>Route:</strong> ${data.route_name} (${data.route_no})</p>
+                        <p><strong>Boarding Stop:</strong> ${data.boarding_stop}</p>
+                        <p><strong>Departure:</strong> ${data.departure_time}</p>
+                        <p><strong>Arrival at College:</strong> ${data.arrival_time}</p>
+                        <p><strong>Monthly Fee:</strong> ₹${formatNumber(data.monthly_fee)}</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>🗺️ Route Stops</h3>
+                        <p>${data.stops}</p>
+                        <p><strong>Driver:</strong> ${data.driver_name}</p>
+                        <p><strong>Vehicle No:</strong> ${data.vehicle_no}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        async function loadMedical() {
+            const data = await fetch(`http://localhost:5000/api/medical/student/${STUDENT_ID}`).then(r=>r.json());
+            document.getElementById('medicalTable').innerHTML = data.length ?
+                data.map(m=>`<tr>
+                    <td>${formatDate(m.visit_date)}</td>
+                    <td>${m.complaint}</td>
+                    <td>${m.diagnosis}</td>
+                    <td>${m.treatment}</td>
+                    <td>${m.doctor_name}</td>
+                    <td>${m.follow_up_date?formatDate(m.follow_up_date):'-'}</td>
+                </tr>`).join('') :
+                '<tr><td colspan="6" class="text-center">No medical records found</td></tr>';
+        }
+
+        async function loadAdmissionDetails() {
+            try {
+                const res = await fetch(`http://localhost:5000/api/counselling/student/${STUDENT_ID}/admission`);
+                const data = await res.json();
+                if (data.error) {
+                    document.getElementById('admissionDetailsCard').innerHTML = '<div class="alert alert-info">No admission record found for your account.</div>';
+                    document.getElementById('admissionDocsTable').innerHTML = '<tr><td colspan="4" class="text-center">No documents</td></tr>';
+                    return;
+                }
+                const quotaLabel = {'govt_tnea':'🏛️ Government Quota (TNEA)','management':'🏢 Management Quota','nri':'✈️ NRI/Foreign Quota','sports':'🏅 Sports Quota','ex_servicemen':'⚔️ Ex-Servicemen Quota'};
+                document.getElementById('admissionDetailsCard').innerHTML = `
+                    <div class="info-grid">
+                        <div class="info-card"><h3>Application Details</h3>
+                            <p><strong>Application No:</strong> ${data.application_no}</p>
+                            <p><strong>Quota:</strong> ${quotaLabel[data.quota_type]||data.quota_type}</p>
+                            <p><strong>Community:</strong> ${data.community}</p>
+                            <p><strong>Admission Date:</strong> ${formatDate(data.admission_date)}</p>
+                            <p><strong>Allotted Round:</strong> Round ${data.allotted_round||'-'}</p>
+                            ${data.round_name ? `<p><strong>Round Name:</strong> ${data.round_name}</p>` : ''}
+                        </div>
+                        <div class="info-card"><h3>Academic Credentials</h3>
+                            <p><strong>HSC Board:</strong> ${data.hsc_board}</p>
+                            <p><strong>School:</strong> ${data.hsc_school}</p>
+                            <p><strong>Year:</strong> ${data.hsc_year}</p>
+                            <p><strong>HSC %:</strong> <strong>${data.hsc_percentage}%</strong></p>
+                            <p><strong>PCM Total:</strong> ${data.pcm_total}/300 (P:${data.physics_marks} C:${data.chemistry_marks} M:${data.maths_marks})</p>
+                            ${data.tnea_rank ? `<p><strong>TNEA Rank:</strong> <strong>${data.tnea_rank}</strong></p>` : ''}
+                        </div>
+                        <div class="info-card"><h3>Choices & Allotment</h3>
+                            <p><strong>1st Choice:</strong> ${data.first_choice_name||'-'}</p>
+                            <p><strong>Allotted Dept:</strong> <strong>${data.allotted_dept_name||'-'}</strong></p>
+                            ${data.fee_amount ? `<p><strong>Admission Fee Paid:</strong> ₹${formatNumber(data.fee_amount)}</p>` : ''}
+                        </div>
+                    </div>
+                `;
+                const docs = data.documents || [];
+                document.getElementById('admissionDocsTable').innerHTML = docs.length ?
+                    docs.map(d=>`<tr>
+                        <td>${d.doc_type.replace(/_/g,' ').replace(/\b\w/g,c=>c.toUpperCase())}</td>
+                        <td>${statusBadge(d.doc_status)}</td>
+                        <td>${d.verified_date ? formatDate(d.verified_date) : '-'}</td>
+                        <td style="font-size:12px">${d.remarks||'-'}</td>
+                    </tr>`).join('') :
+                    '<tr><td colspan="4" class="text-center">No documents on record</td></tr>';
+            } catch(e) {
+                document.getElementById('admissionDetailsCard').innerHTML = `<div class="alert alert-danger">Could not load admission details: ${e.message}</div>`;
+            }
+        }
+
+        async function loadCounselling() { loadAdmissionDetails(); }
+
+        async function loadTranscript() {
+            const [flatTranscript, cgpa, arrears, gradStatus] = await Promise.all([
+                fetch(`http://localhost:5000/api/academics/full-transcript/${STUDENT_ID}`).then(r=>r.json()),
+                fetch(`http://localhost:5000/api/academics/cgpa/${STUDENT_ID}`).then(r=>r.json()),
+                fetch(`http://localhost:5000/api/academics/arrears/${STUDENT_ID}`).then(r=>r.json()),
+                fetch(`http://localhost:5000/api/academics/graduation-status/${STUDENT_ID}`).then(r=>r.json())
+            ]);
+
+            // Group flat rows by semester
+            const semMap = {};
+            (Array.isArray(flatTranscript) ? flatTranscript : []).forEach(row => {
+                const sem = row.semester;
+                if (!semMap[sem]) {
+                    semMap[sem] = { semester: sem, academic_year: row.academic_year, subjects: [], total_gp: 0, total_cr: 0, earned_cr: 0 };
+                }
+                semMap[sem].subjects.push(row);
+                const cr = row.credits || 0;
+                const gp = row.grade_point || 0;
+                semMap[sem].total_gp += gp * cr;
+                semMap[sem].total_cr += cr;
+                if (row.result === 'PASS') semMap[sem].earned_cr += cr;
+            });
+            const transcript = Object.values(semMap).sort((a,b) => a.semester - b.semester).map(s => ({
+                ...s,
+                sgpa: s.total_cr > 0 ? (s.total_gp / s.total_cr).toFixed(2) : 0,
+                credits_earned: s.earned_cr,
+                total_credits: s.total_cr
+            }));
+
+            // Summary cards
+            document.getElementById('transcriptSummaryCards').innerHTML = `
+                <div class="stat-card blue"><div class="stat-icon">🎯</div><h3>CGPA</h3><div class="value">${cgpa.cgpa||'N/A'}</div></div>
+                <div class="stat-card green"><div class="stat-icon">✅</div><h3>Credits Earned</h3><div class="value">${cgpa.credits_earned||0}/${cgpa.required_credits||160}</div></div>
+                <div class="stat-card ${(cgpa.active_arrears||0)>0?'orange':'green'}"><div class="stat-icon">📚</div><h3>Active Arrears</h3><div class="value">${cgpa.active_arrears||0}</div></div>
+                <div class="stat-card purple"><div class="stat-icon">📖</div><h3>Subjects Cleared</h3><div class="value">${cgpa.subjects_cleared||0}</div></div>
+            `;
+
+            // Semester-wise transcript
+            const gradeColor = g => ({'O':'#1B5E20','A+':'#0D47A1','A':'#1565C0','B+':'#2E7D32','B':'#388E3C','C':'#F57C00','F':'#D32F2F'}[g]||'#333');
+            document.getElementById('transcriptContent').innerHTML = transcript.length ? transcript.map(sem => `
+                <div class="table-container" style="margin-bottom:20px;">
+                    <h2 style="display:flex;justify-content:space-between;align-items:center;">
+                        <span>Semester ${sem.semester} — ${sem.academic_year}</span>
+                        <span style="font-size:14px;color:#666;">SGPA: <strong style="color:var(--primary-color);font-size:18px;">${sem.sgpa}</strong> &nbsp;|&nbsp; Credits: ${sem.credits_earned}/${sem.total_credits}</span>
+                    </h2>
+                    <table>
+                        <thead><tr><th>Code</th><th>Subject</th><th>Credits</th><th>CIA1</th><th>CIA2</th><th>CIA3</th><th>Internal</th><th>External</th><th>Grade</th><th>GP</th><th>Result</th></tr></thead>
+                        <tbody>
+                            ${sem.subjects.map(s=>`<tr>
+                                <td><strong>${s.course_code}</strong></td>
+                                <td>${s.course_name}</td>
+                                <td>${s.credits}</td>
+                                <td>${s.cia1_marks!=null?s.cia1_marks:'-'}</td>
+                                <td>${s.cia2_marks!=null?s.cia2_marks:'-'}</td>
+                                <td>${s.cia3_marks!=null?s.cia3_marks:'-'}</td>
+                                <td>${s.internal_total!=null?s.internal_total:'-'}</td>
+                                <td>${s.external_marks}</td>
+                                <td><span class="badge" style="background:${gradeColor(s.grade)}20;color:${gradeColor(s.grade)};font-weight:700;">${s.grade}</span></td>
+                                <td>${s.grade_point}</td>
+                                <td>${s.result==='PASS'?'<span class="badge badge-pass">PASS</span>':'<span class="badge badge-fail">FAIL</span>'}</td>
+                            </tr>`).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `).join('') : '<div class="alert alert-info">No transcript data available yet.</div>';
+
+            // Arrears
+            document.getElementById('arrearTable').innerHTML = arrears.length ?
+                arrears.map(a=>`<tr>
+                    <td><strong>${a.course_code}</strong> — ${a.course_name}</td>
+                    <td>Sem ${a.failed_semester} (${a.failed_year})</td>
+                    <td>${a.attempt_no}</td>
+                    <td>${a.cleared ? '<span class="badge badge-pass">✅ Cleared</span>' : '<span class="badge badge-fail">⚠️ Active</span>'}</td>
+                    <td>${a.cleared_marks||'-'}</td>
+                </tr>`).join('') : '<tr><td colspan="5" class="text-center">✅ No arrears</td></tr>';
+
+            // Graduation status
+            const checks = gradStatus.checks || {};
+            const checkIcon = v => v ? '✅' : '❌';
+            document.getElementById('graduationStatus').innerHTML = `
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3>${gradStatus.graduation_eligible ? '🎓 Eligible for Graduation' : '⚠️ Not Yet Eligible'}</h3>
+                        <p>${checkIcon(checks.credits_cleared)} Credits: ${gradStatus.credits_earned}/${gradStatus.required_credits} required</p>
+                        <p>${checkIcon(checks.no_active_arrears)} Arrears: ${gradStatus.active_arrears} active</p>
+                        <p>${checkIcon(checks.cgpa_above_minimum)} CGPA: ${gradStatus.cgpa||'N/A'} (min 5.0)</p>
+                        <p>${checkIcon(checks.fees_cleared)} Fees: ${checks.fees_cleared?'All cleared':'Dues pending'}</p>
+                        <p>${checkIcon(checks.library_cleared)} Library: ${checks.library_cleared?'All returned':'Books pending'}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        async function loadClubs() {
+            const [myClubs, allClubs] = await Promise.all([
+                fetch(`http://localhost:5000/api/academics/clubs/${STUDENT_ID}`).then(r=>r.json()),
+                fetch('http://localhost:5000/api/academics/clubs').then(r=>r.json())
+            ]);
+            const myClubIds = myClubs.map(c=>c.club_id);
+            const typeColors = {'technical':'badge-info','cultural':'badge-aplus','sports':'badge-pass','social':'badge-overdue','professional':'badge-pending'};
+            const roleColors = {'president':'badge-fail','chairperson':'badge-fail','secretary':'badge-overdue','treasurer':'badge-pending','member':'badge-pass'};
+
+            document.getElementById('myClubsTable').innerHTML = myClubs.length ?
+                myClubs.map(c=>`<tr>
+                    <td><strong>${c.club_name}</strong></td>
+                    <td><span class="badge ${typeColors[c.club_type]||'badge-info'}">${c.club_type}</span></td>
+                    <td><span class="badge ${roleColors[c.role]||'badge-pass'}">${c.role}</span></td>
+                    <td>${formatDate(c.joined_date)}</td>
+                    <td style="font-size:12px">${c.meeting_schedule||'-'}</td>
+                    <td style="font-size:12px">${c.achievements||'-'}</td>
+                </tr>`).join('') : '<tr><td colspan="6" class="text-center">Not a member of any club yet. Join one below!</td></tr>';
+
+            document.getElementById('allClubsTable').innerHTML = allClubs.map(c=>`<tr>
+                <td><strong>${c.club_name}</strong><br><small style="color:#666">${c.description.substring(0,60)}...</small></td>
+                <td><span class="badge ${typeColors[c.club_type]||'badge-info'}">${c.club_type}</span></td>
+                <td>${c.coordinator_name}</td>
+                <td>${c.member_count}</td>
+                <td style="font-size:12px">${c.meeting_schedule}</td>
+                <td>${myClubIds.includes(c.club_id) ?
+                    '<span class="badge badge-pass">✅ Member</span>' :
+                    `<button class="btn btn-success" onclick="joinClub(${c.club_id})">Join</button>`}</td>
+            </tr>`).join('');
+        }
+
+        async function joinClub(clubId) {
+            const res = await fetch('http://localhost:5000/api/academics/clubs/join', {
+                method: 'POST', headers: {'Content-Type':'application/json'},
+                body: JSON.stringify({club_id: clubId, student_id: STUDENT_ID, academic_year: '2025-26'})
+            });
+            const data = await res.json();
+            if (!data.error) loadClubs();
+            else alert(data.error);
+        }
+
+        async function loadAchievements() {
+            const data = await fetch(`http://localhost:5000/api/hierarchy/achievements/student/${STUDENT_ID}`).then(r=>r.json());
+            const catColors = {'technical':'badge-info','academic':'badge-pass','sports':'badge-aplus','cultural':'badge-overdue','research':'badge-pending','placement':'badge-pass','social':'badge-pass','gate':'badge-info'};
+            const lvlColors = {'international':'badge-fail','national':'badge-overdue','state':'badge-pending','district':'badge-pass','college':'badge-info'};
+            if (!data.length) {
+                document.getElementById('achieveSummaryCards').innerHTML = '';
+                document.getElementById('achievementsTable').innerHTML = '<tr><td colspan="6" class="text-center">No achievements recorded yet. Go win something! 🏆</td></tr>';
+                return;
+            }
+            const totalPrize = data.reduce((s,a)=>s+(a.award_amount||0),0);
+            const intl = data.filter(a=>a.achievement_level==='international').length;
+            const natl = data.filter(a=>a.achievement_level==='national').length;
+            document.getElementById('achieveSummaryCards').innerHTML = `
+                <div class="stat-card green"><div class="stat-icon">🥇</div><h3>Total Achievements</h3><div class="value">${data.length}</div></div>
+                <div class="stat-card blue"><div class="stat-icon">🌍</div><h3>International</h3><div class="value">${intl}</div></div>
+                <div class="stat-card orange"><div class="stat-icon">🇮🇳</div><h3>National</h3><div class="value">${natl}</div></div>
+                <div class="stat-card purple"><div class="stat-icon">💰</div><h3>Total Prize Money</h3><div class="value">₹${formatNumber(totalPrize)}</div></div>
+            `;
+            document.getElementById('achievementsTable').innerHTML = data.map(a=>`<tr>
+                <td><span class="badge ${catColors[a.category]||'badge-info'}">${a.category}</span></td>
+                <td><strong>${a.title}</strong><br><small style="color:#666">${a.description?a.description.substring(0,80)+'...':''}</small></td>
+                <td><span class="badge ${lvlColors[a.achievement_level]||'badge-info'}">${a.achievement_level}</span></td>
+                <td><strong>${a.position_won||'-'}</strong></td>
+                <td>${formatDate(a.achievement_date)}</td>
+                <td>${a.award_amount?'₹'+formatNumber(a.award_amount):'-'}</td>
+            </tr>`).join('');
+        }
+
+        async function loadTutorCard() {
+            try {
+                const tutor = await fetch(`http://localhost:5000/api/hierarchy/student/${STUDENT_ID}/tutor`).then(r=>r.json());
+                if (tutor && tutor.tutor_name) {
+                    document.getElementById('tutorCard').innerHTML = `
+                        <div class="info-card">
+                            <h3>👨‍🏫 My Tutor / Mentor</h3>
+                            <p><strong>Name:</strong> ${tutor.tutor_name}</p>
+                            <p><strong>Designation:</strong> ${tutor.designation||'-'}</p>
+                            <p><strong>Email:</strong> ${tutor.email||'-'}</p>
+                            <p><strong>Phone:</strong> ${tutor.phone||'-'}</p>
+                            ${tutor.notes?`<p><strong>Tutor Notes:</strong> <em>${tutor.notes}</em></p>`:''}
+                        </div>
+                    `;
+                }
+            } catch(e) {}
+        }
+
+        loadOverview();
+    </script>
+
+    <!-- AI Chatbot Widget -->
+    <div id="chatWidget" class="chat-widget">
+        <div class="chat-header" onclick="toggleChat()">
+            🤖 AI Assistant <span id="chatToggleIcon">▲</span>
+        </div>
+        <div class="chat-body" id="chatBody">
+            <div class="chat-messages" id="chatMessages">
+                <div class="chat-msg bot">👋 Hi! I'm your AI assistant. Ask me about your results, fees, attendance, or timetable!</div>
+            </div>
+            <div class="chat-input-row">
+                <input type="text" id="chatInput" placeholder="Ask me anything..." onkeydown="if(event.key==='Enter') sendChat()">
+                <button onclick="sendChat()" class="btn btn-primary">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleChat() {
+            const body = document.getElementById('chatBody');
+            const icon = document.getElementById('chatToggleIcon');
+            body.classList.toggle('hidden');
+            icon.textContent = body.classList.contains('hidden') ? '▲' : '▼';
+        }
+
+        async function sendChat() {
+            const input = document.getElementById('chatInput');
+            const msg = input.value.trim();
+            if (!msg) return;
+            const messages = document.getElementById('chatMessages');
+            messages.innerHTML += `<div class="chat-msg user">${msg}</div>`;
+            input.value = '';
+            messages.innerHTML += `<div class="chat-msg bot" id="typing">⏳ Thinking...</div>`;
+            messages.scrollTop = messages.scrollHeight;
+            try {
+                const res = await fetch('http://localhost:5000/api/ai/chat', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({message: msg, student_id: STUDENT_ID})
+                });
+                const data = await res.json();
+                document.getElementById('typing').remove();
+                const reply = data.response || data.error || 'Sorry, something went wrong.';
+                messages.innerHTML += `<div class="chat-msg bot">${reply.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')}</div>`;
+            } catch(e) {
+                document.getElementById('typing').remove();
+                messages.innerHTML += `<div class="chat-msg bot">⚠️ Could not connect to AI. Make sure the backend is running.</div>`;
+            }
+            messages.scrollTop = messages.scrollHeight;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+*.egg-info/
+
+# ML models
+ai/models/*.pkl
+ai/data/*.csv
+
+# Java / Maven
+java-backend/target/
+*.class
+*.jar
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+*.log
+
+# Claude AI tools
+.claude/

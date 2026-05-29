@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Principal Dashboard - University Management System</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="avatar">P</div>
+                <h2>Principal</h2>
+                <p id="principalName">Dr. K. Ramasamy</p>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#overview" class="active" data-section="overview">📊 University Overview</a>
+                <a href="#departments" data-section="departments">🏛️ Departments</a>
+                <a href="#academics" data-section="academics">📚 Academics</a>
+                <a href="#placements" data-section="placements">💼 Placements</a>
+                <a href="#achievements" data-section="achievements">🥇 Achievements</a>
+                <a href="#finance" data-section="finance">💰 Finance</a>
+                <a href="#ai-insights" data-section="ai-insights">🤖 AI Insights</a>
+                <a href="../index.html" onclick="sessionStorage.clear();" class="logout-link">🚪 Logout</a>
+            </nav>
+        </div>
+
+        <div class="main-content">
+            <!-- Overview -->
+            <section id="overview">
+                <div class="page-header">
+                    <h1>University Overview 🏛️</h1>
+                    <p class="subtitle">Academic Year 2025-26 — Complete University Dashboard</p>
+                </div>
+                <div class="stats-container" id="overviewCards"></div>
+                <div class="table-container">
+                    <h2>Department-wise Performance</h2>
+                    <table>
+                        <thead><tr><th>Department</th><th>Students</th><th>Faculty</th><th>Avg Marks</th><th>Placed</th><th>Avg Package</th></tr></thead>
+                        <tbody id="deptStatsTable"><tr><td colspan="6" class="loading">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+                <div class="table-container">
+                    <h2>Top 10 Students by CGPA</h2>
+                    <table>
+                        <thead><tr><th>Rank</th><th>Roll No</th><th>Name</th><th>Department</th><th>CGPA</th><th>Credits</th></tr></thead>
+                        <tbody id="topStudentsTable"><tr><td colspan="6" class="loading">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Departments -->
+            <section id="departments" class="hidden">
+                <div class="page-header"><h1>🏛️ Department Management</h1></div>
+                <div class="table-container">
+                    <h2>HODs and Class Incharges</h2>
+                    <table>
+                        <thead><tr><th>Department</th><th>HOD</th><th>Role</th><th>Email</th><th>Students</th><th>Faculty</th></tr></thead>
+                        <tbody id="deptHodTable"><tr><td colspan="6" class="loading">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+                <div class="table-container">
+                    <h2>College Administration</h2>
+                    <table>
+                        <thead><tr><th>Name</th><th>Designation</th><th>Qualification</th><th>Experience</th><th>Email</th></tr></thead>
+                        <tbody id="adminTable"><tr><td colspan="5" class="loading">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Academics -->
+            <section id="academics" class="hidden">
+                <div class="page-header"><h1>📚 Academic Overview</h1></div>
+                <div class="stats-container" id="academicCards"></div>
+                <div class="table-container">
+                    <h2>At-Risk Students</h2>
+                    <table>
+                        <thead><tr><th>Roll No</th><th>Name</th><th>Dept</th><th>CGPA</th><th>Arrears</th><th>Attendance</th><th>Risk</th></tr></thead>
+                        <tbody id="principalAtRiskTable"><tr><td colspan="7" class="loading">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+                <div class="table-container">
+                    <h2>Open Grievances</h2>
+                    <table>
+                        <thead><tr><th>Student</th><th>Category</th><th>Subject</th><th>Priority</th><th>Filed</th><th>Status</th></tr></thead>
+                        <tbody id="principalGrievanceTable"><tr><td colspan="6" class="loading">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Placements -->
+            <section id="placements" class="hidden">
+                <div class="page-header"><h1>💼 Placement Overview</h1></div>
+                <div class="stats-container" id="placementCards"></div>
+                <div class="table-container">
+                    <h2>Department-wise Placement</h2>
+                    <table>
+                        <thead><tr><th>Department</th><th>Campus Placed</th><th>Internships</th><th>Avg Package</th><th>Highest Package</th></tr></thead>
+                        <tbody id="principalPlacementTable"><tr><td colspan="5" class="loading">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+                <div class="table-container">
+                    <h2>All Placements</h2>
+                    <table>
+                        <thead><tr><th>Roll No</th><th>Name</th><th>Dept</th><th>Company</th><th>Role</th><th>Package</th><th>Type</th></tr></thead>
+                        <tbody id="allPlacementsTable"><tr><td colspan="7" class="loading">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Achievements -->
+            <section id="achievements" class="hidden">
+                <div class="page-header"><h1>🥇 University Achievements</h1></div>
+                <div class="stats-container" id="achieveCards"></div>
+                <div class="table-container">
+                    <h2>Student Achievements</h2>
+                    <table>
+                        <thead><tr><th>Student</th><th>Dept</th><th>Category</th><th>Title</th><th>Level</th><th>Position</th><th>Prize</th></tr></thead>
+                        <tbody id="principalAchieveTable"><tr><td colspan="7" class="loading">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+                <div class="table-container">
+                    <h2>Faculty Research & Publications</h2>
+                    <table>
+                        <thead><tr><th>Faculty</th><th>Dept</th><th>Category</th><th>Title</th><th>Journal</th><th>Funding</th><th>Level</th></tr></thead>
+                        <tbody id="principalFacAchieveTable"><tr><td colspan="7" class="loading">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Finance -->
+            <section id="finance" class="hidden">
+                <div class="page-header"><h1>💰 Financial Overview</h1></div>
+                <div class="stats-container" id="financeCards"></div>
+                <div class="table-container">
+                    <h2>Fee Defaulters</h2>
+                    <table>
+                        <thead><tr><th>Roll No</th><th>Name</th><th>Dept</th><th>Fee Type</th><th>Amount</th><th>Days Overdue</th></tr></thead>
+                        <tbody id="principalDefaultersTable"><tr><td colspan="6" class="loading">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- AI Insights -->
+            <section id="ai-insights" class="hidden">
+                <div class="page-header"><h1>🤖 AI Risk Insights</h1><p class="subtitle">Machine Learning powered student risk analysis</p></div>
+                <div class="stats-container" id="aiInsightCards"></div>
+                <div class="table-container">
+                    <table>
+                        <thead><tr><th>Roll No</th><th>Name</th><th>Dept</th><th>Attendance</th><th>Avg Marks</th><th>Arrears</th><th>Risk Score</th><th>Risk Level</th><th>Factors</th></tr></thead>
+                        <tbody id="principalAiTable"><tr><td colspan="9" class="loading">Loading AI predictions...</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script>
+        // Add timeout wrapper for fetch
+        function fetchWithTimeout(url, timeout = 10000) {
+            return Promise.race([
+                fetch(url),
+                new Promise((_, reject) => 
+                    setTimeout(() => reject(new Error('Request timeout')), timeout)
+                )
+            ]);
+        }
+
+        async function loadOverview() {
+            try {
+                const data = await getPrincipalOverview();
+                const s = data.stats || {};
+                document.getElementById('overviewCards').innerHTML = `
+                    <div class="stat-card blue"><div class="stat-icon">👥</div><h3>Total Students</h3><div class="value">${s.total_students||0}</div></div>
+                    <div class="stat-card green"><div class="stat-icon">👨‍🏫</div><h3>Total Faculty</h3><div class="value">${s.total_faculty||0}</div></div>
+                    <div class="stat-card purple"><div class="stat-icon">📚</div><h3>Courses</h3><div class="value">${s.total_courses||0}</div></div>
+                    <div class="stat-card orange"><div class="stat-icon">💼</div><h3>Campus Placed</h3><div class="value">${s.campus_placed||0}</div></div>
+                    <div class="stat-card green"><div class="stat-icon">💰</div><h3>Avg Package</h3><div class="value">${s.avg_package||0} LPA</div></div>
+                    <div class="stat-card blue"><div class="stat-icon">🏆</div><h3>Highest Package</h3><div class="value">${s.highest_package||0} LPA</div></div>
+                    <div class="stat-card orange"><div class="stat-icon">📢</div><h3>Open Grievances</h3><div class="value">${s.open_grievances||0}</div></div>
+                    <div class="stat-card red"><div class="stat-icon">⚠️</div><h3>Active Arrears</h3><div class="value">${s.active_arrears||0}</div></div>
+                `;
+                document.getElementById('deptStatsTable').innerHTML = (data.dept_stats||[]).map(d=>`<tr>
+                    <td><strong>${d.dept_name}</strong></td>
+                    <td>${d.students||0}</td><td>${d.faculty||0}</td>
+                    <td>${d.avg_marks||'-'}</td>
+                    <td>${d.placed||0}</td>
+                    <td>${d.avg_pkg?d.avg_pkg+' LPA':'-'}</td>
+                </tr>`).join('') || '<tr><td colspan="6" class="text-center">No departments found</td></tr>';
+                document.getElementById('topStudentsTable').innerHTML = (data.top_students||[]).map((s,i)=>`<tr>
+                    <td><strong>#${i+1}</strong></td>
+                    <td>${s.roll_no}</td><td>${s.name}</td><td>${s.dept_name}</td>
+                    <td><strong style="color:var(--primary-color)">${s.cgpa}</strong></td>
+                    <td>${s.credits_earned}</td>
+                </tr>`).join('') || '<tr><td colspan="6" class="text-center">No top students data</td></tr>';
+            } catch (error) {
+                console.error('Error loading overview:', error);
+                document.getElementById('overviewCards').innerHTML = '<div style="color:red;padding:10px">⚠️ Error loading data</div>';
+                document.getElementById('deptStatsTable').innerHTML = '<tr><td colspan="6" class="text-center error">Failed to load departments</td></tr>';
+            }
+        }
+
+        async function loadDepartments() {
+            try {
+                const [roles, admin] = await Promise.all([
+                    getFacultyRoles('hod'),
+                    getCollegeAdmin()
+                ]);
+                document.getElementById('deptHodTable').innerHTML = roles.map(r=>`<tr>
+                    <td><strong>${r.dept_name||'College'}</strong></td>
+                    <td>${r.faculty_name}</td>
+                    <td><span class="badge badge-info">${r.role_type}</span></td>
+                    <td>${r.email}</td>
+                    <td>-</td><td>-</td>
+                </tr>`).join('') || '<tr><td colspan="6" class="text-center">No HODs found</td></tr>';
+                document.getElementById('adminTable').innerHTML = admin.map(a=>`<tr>
+                    <td><strong>${a.name}</strong></td>
+                    <td><span class="badge badge-info">${a.designation}</span></td>
+                    <td style="font-size:12px">${a.qualification}</td>
+                    <td>${a.experience_years} yrs</td>
+                    <td>${a.email}</td>
+                </tr>`).join('') || '<tr><td colspan="5" class="text-center">No admin data</td></tr>';
+            } catch (error) {
+                console.error('Error loading departments:', error);
+                document.getElementById('deptHodTable').innerHTML = '<tr><td colspan="6" class="text-center error">Failed to load HODs</td></tr>';
+                document.getElementById('adminTable').innerHTML = '<tr><td colspan="5" class="text-center error">Failed to load administrators</td></tr>';
+            }
+        }
+
+        async function loadAcademics() {
+            try {
+                const [atRisk, grievances] = await Promise.all([
+                    getAiRiskPredictAll(),
+                    fetch(`${API}/grievances/`).then(r=>r.json()).catch(()=>[])
+                ]);
+                const high = atRisk.filter(s=>s.risk_level==='High').length;
+                const med = atRisk.filter(s=>s.risk_level==='Medium').length;
+                document.getElementById('academicCards').innerHTML = `
+                    <div class="stat-card red"><div class="stat-icon">🔴</div><h3>High Risk Students</h3><div class="value">${high}</div></div>
+                    <div class="stat-card orange"><div class="stat-icon">🟡</div><h3>Medium Risk</h3><div class="value">${med}</div></div>
+                    <div class="stat-card orange"><div class="stat-icon">📢</div><h3>Open Grievances</h3><div class="value">${grievances.filter(g=>g.status==='open').length}</div></div>
+                `;
+                const riskStudents = atRisk.filter(s=>s.risk_level!=='Low');
+                document.getElementById('principalAtRiskTable').innerHTML = riskStudents.map(s=>`<tr class="${s.risk_level==='High'?'at-risk-row':''}">
+                    <td>${s.roll_no}</td><td>${s.student_name}</td><td>${s.dept_name}</td>
+                    <td>${s.avg_marks||'N/A'}</td>
+                    <td>${s.fail_count||0}</td>
+                    <td>${s.attendance_pct!=null?s.attendance_pct+'%':'N/A'}</td>
+                    <td><span class="badge ${s.risk_level==='High'?'badge-fail':'badge-overdue'}">${s.risk_level}</span></td>
+                </tr>`).join('') || '<tr><td colspan="7" class="text-center">No at-risk students</td></tr>';
+                document.getElementById('principalGrievanceTable').innerHTML = grievances.filter(g=>g.status!=='resolved').map(g=>`<tr>
+                    <td>${g.student_name} (${g.roll_no})</td>
+                    <td><span class="badge badge-info">${g.category}</span></td>
+                    <td>${g.subject}</td>
+                    <td><span class="badge ${g.priority==='high'?'badge-fail':g.priority==='medium'?'badge-overdue':'badge-pass'}">${g.priority}</span></td>
+                    <td>${formatDate(g.filed_date)}</td>
+                    <td>${statusBadge(g.status)}</td>
+                </tr>`).join('') || '<tr><td colspan="6" class="text-center">No open grievances</td></tr>';
+            } catch (error) {
+                console.error('Error loading academics:', error);
+                document.getElementById('principalAtRiskTable').innerHTML = '<tr><td colspan="7" class="text-center error">Failed to load at-risk students</td></tr>';
+            }
+        }
+
+        async function loadPlacements() {
+            try {
+                const [summary, all] = await Promise.all([
+                    getPlacementSummary(),
+                    getPlacements()
+                ]);
+                const campus = all.filter(p=>p.placement_type==='campus');
+                const maxPkg = campus.length ? Math.max(...campus.map(p=>p.package_lpa)) : 0;
+                const avgPkg = campus.length ? (campus.reduce((s,p)=>s+p.package_lpa,0)/campus.length).toFixed(2) : 0;
+                document.getElementById('placementCards').innerHTML = `
+                    <div class="stat-card green"><div class="stat-icon">🏢</div><h3>Campus Placed</h3><div class="value">${campus.length}</div></div>
+                    <div class="stat-card blue"><div class="stat-icon">💼</div><h3>Internships</h3><div class="value">${all.filter(p=>p.placement_type==='internship').length}</div></div>
+                    <div class="stat-card purple"><div class="stat-icon">💰</div><h3>Avg Package</h3><div class="value">${avgPkg} LPA</div></div>
+                    <div class="stat-card orange"><div class="stat-icon">🏆</div><h3>Highest Package</h3><div class="value">${maxPkg} LPA</div></div>
+                `;
+                document.getElementById('principalPlacementTable').innerHTML = summary.map(d=>`<tr>
+                    <td><strong>${d.dept_name}</strong></td>
+                    <td>${d.campus_placed||0}</td><td>${d.internships||0}</td>
+                    <td>${d.avg_package||'-'} LPA</td><td>${d.highest_package||'-'} LPA</td>
+                </tr>`).join('') || '<tr><td colspan="5" class="text-center">No placement data</td></tr>';
+                document.getElementById('allPlacementsTable').innerHTML = all.map(p=>`<tr>
+                    <td>${p.roll_no}</td><td>${p.student_name}</td><td>${p.dept_name}</td>
+                    <td><strong>${p.company_name}</strong></td><td>${p.job_role}</td>
+                    <td><strong>${p.package_lpa} LPA</strong></td>
+                    <td><span class="badge badge-info">${p.placement_type}</span></td>
+                </tr>`).join('') || '<tr><td colspan="7" class="text-center">No placements recorded</td></tr>';
+            } catch (error) {
+                console.error('Error loading placements:', error);
+                document.getElementById('principalPlacementTable').innerHTML = '<tr><td colspan="5" class="text-center error">Failed to load placement data</td></tr>';
+            }
+        }
+
+        async function loadAchievements() {
+            try {
+                const [students, faculty] = await Promise.all([
+                    getStudentAchievements(),
+                    getFacultyAchievements()
+                ]);
+                const intl = students.filter(a=>a.achievement_level==='international').length;
+                const natl = students.filter(a=>a.achievement_level==='national').length;
+                const prize = students.reduce((s,a)=>s+(a.award_amount||0),0);
+                const funding = faculty.reduce((s,a)=>s+(a.funding_amount||0),0);
+                document.getElementById('achieveCards').innerHTML = `
+                    <div class="stat-card green"><div class="stat-icon">🥇</div><h3>Student Achievements</h3><div class="value">${students.length}</div></div>
+                    <div class="stat-card blue"><div class="stat-icon">🌍</div><h3>International</h3><div class="value">${intl}</div></div>
+                    <div class="stat-card orange"><div class="stat-icon">🇮🇳</div><h3>National</h3><div class="value">${natl}</div></div>
+                    <div class="stat-card purple"><div class="stat-icon">🔬</div><h3>Research Funding</h3><div class="value">₹${formatNumber(funding)}</div></div>
+                `;
+                const lvlColors = {'international':'badge-fail','national':'badge-overdue','state':'badge-pending','district':'badge-pass','college':'badge-info'};
+                document.getElementById('principalAchieveTable').innerHTML = students.map(a=>`<tr>
+                    <td>${a.student_name} (${a.roll_no})</td><td>${a.dept_name}</td>
+                    <td><span class="badge badge-info">${a.category}</span></td>
+                    <td>${a.title}</td>
+                    <td><span class="badge ${lvlColors[a.achievement_level]||'badge-info'}">${a.achievement_level}</span></td>
+                    <td>${a.position_won||'-'}</td>
+                    <td>${a.award_amount?'₹'+formatNumber(a.award_amount):'-'}</td>
+                </tr>`).join('') || '<tr><td colspan="7" class="text-center">No student achievements</td></tr>';
+                document.getElementById('principalFacAchieveTable').innerHTML = faculty.map(a=>`<tr>
+                    <td>${a.faculty_name}</td><td>${a.dept_name}</td>
+                    <td><span class="badge badge-info">${a.category}</span></td>
+                    <td style="font-size:12px">${a.title}</td>
+                    <td style="font-size:12px">${a.journal_conference||'-'}</td>
+                    <td>${a.funding_amount?'₹'+formatNumber(a.funding_amount):a.impact_factor?'IF:'+a.impact_factor:'-'}</td>
+                    <td><span class="badge ${lvlColors[a.achievement_level]||'badge-info'}">${a.achievement_level||'-'}</span></td>
+                </tr>`).join('') || '<tr><td colspan="7" class="text-center">No faculty achievements</td></tr>';
+            } catch (error) {
+                console.error('Error loading achievements:', error);
+                document.getElementById('principalAchieveTable').innerHTML = '<tr><td colspan="7" class="text-center error">Failed to load achievements</td></tr>';
+            }
+        }
+
+        async function loadFinance() {
+            try {
+                const [fin, defaulters] = await Promise.all([
+                    getPrincipalFinancial(),
+                    fetch(`${API}/fees/defaulters`).then(r=>r.json()).catch(()=>[])
+                ]);
+                const f = fin.fee_collection || {};
+                const sal = fin.salary_outflow || {};
+                const sch = fin.scholarships || {};
+                document.getElementById('financeCards').innerHTML = `
+                    <div class="stat-card green"><div class="stat-icon">✅</div><h3>Fees Collected</h3><div class="value">₹${formatNumber(f.collected||0)}</div></div>
+                    <div class="stat-card orange"><div class="stat-icon">⚠️</div><h3>Outstanding Fees</h3><div class="value">₹${formatNumber(f.outstanding||0)}</div></div>
+                    <div class="stat-card blue"><div class="stat-icon">👨‍🏫</div><h3>Salary Outflow/mo</h3><div class="value">₹${formatNumber(sal.total_net||0)}</div></div>
+                    <div class="stat-card purple"><div class="stat-icon">🎓</div><h3>Scholarships Awarded</h3><div class="value">₹${formatNumber(sch.total_amount||0)}</div></div>
+                `;
+                document.getElementById('principalDefaultersTable').innerHTML = defaulters.map(d=>`<tr>
+                    <td>${d.roll_no}</td><td>${d.student_name}</td><td>${d.dept_name}</td>
+                    <td>${d.fee_type}</td><td>₹${formatNumber(d.amount)}</td>
+                    <td><span class="badge badge-fail">${d.days_overdue} days</span></td>
+                </tr>`).join('') || '<tr><td colspan="6" class="text-center">No defaulters</td></tr>';
+            } catch (error) {
+                console.error('Error loading finance:', error);
+                document.getElementById('principalDefaultersTable').innerHTML = '<tr><td colspan="6" class="text-center error">Failed to load financial data</td></tr>';
+            }
+        }
+
+        async function loadAiInsights() {
+            try {
+                const data = await getAiRiskPredictAll();
+                const high = data.filter(s=>s.risk_level==='High').length;
+                const med = data.filter(s=>s.risk_level==='Medium').length;
+                const low = data.filter(s=>s.risk_level==='Low').length;
+                document.getElementById('aiInsightCards').innerHTML = `
+                    <div class="stat-card red"><div class="stat-icon">🔴</div><h3>High Risk</h3><div class="value">${high}</div></div>
+                    <div class="stat-card orange"><div class="stat-icon">🟡</div><h3>Medium Risk</h3><div class="value">${med}</div></div>
+                    <div class="stat-card green"><div class="stat-icon">🟢</div><h3>Low Risk</h3><div class="value">${low}</div></div>
+                    <div class="stat-card blue"><div class="stat-icon">👥</div><h3>Total Analyzed</h3><div class="value">${data.length}</div></div>
+                `;
+                document.getElementById('principalAiTable').innerHTML = data.map(s=>{
+                    const rc = s.risk_level==='High'?'badge-fail':s.risk_level==='Medium'?'badge-overdue':'badge-pass';
+                    return `<tr class="${s.risk_level==='High'?'at-risk-row':''}">
+                        <td>${s.roll_no}</td><td>${s.student_name}</td><td>${s.dept_name}</td>
+                        <td>${s.attendance_pct!=null?s.attendance_pct+'%':'N/A'}</td>
+                        <td>${s.avg_marks!=null?s.avg_marks+'%':'N/A'}</td>
+                        <td>${s.fail_count||0}</td>
+                        <td><div class="risk-bar"><div class="risk-fill" style="width:${s.risk_score}%;background:${s.risk_level==='High'?'#D32F2F':s.risk_level==='Medium'?'#F57C00':'#388E3C'}"></div><span>${s.risk_score}%</span></div></td>
+                        <td><span class="badge ${rc}">${s.risk_level}</span></td>
+                        <td style="font-size:11px">${(s.factors||[]).join(', ')}</td>
+                    </tr>`;
+                }).join('') || '<tr><td colspan="9" class="text-center">No risk data available</td></tr>';
+            } catch (error) {
+                console.error('Error loading AI insights:', error);
+                document.getElementById('aiInsightCards').innerHTML = '<div style="color:orange;padding:10px">⚠️ AI service unavailable - showing rule-based fallback</div>';
+                document.getElementById('principalAiTable').innerHTML = '<tr><td colspan="9" class="text-center error">Failed to load AI predictions</td></tr>';
+            }
+        }
+
+        document.querySelectorAll('.sidebar-nav a[data-section]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const section = this.getAttribute('data-section');
+                document.querySelectorAll('.sidebar-nav a').forEach(l=>l.classList.remove('active'));
+                this.classList.add('active');
+                document.querySelectorAll('section').forEach(s=>s.classList.add('hidden'));
+                document.getElementById(section).classList.remove('hidden');
+                if (section==='overview') loadOverview();
+                if (section==='departments') loadDepartments();
+                if (section==='academics') loadAcademics();
+                if (section==='placements') loadPlacements();
+                if (section==='achievements') loadAchievements();
+                if (section==='finance') loadFinance();
+                if (section==='ai-insights') loadAiInsights();
+            });
+        });
+
+        loadOverview();
+    </script>
+</body>
+</html>

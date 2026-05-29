@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Management System - Login</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .login-card h1 { font-size: 20px; }
+        .login-subtitle { text-align:center; color:#666; font-size:13px; margin-bottom:24px; }
+        .demo-creds { background:#f8f9fa; border-radius:8px; padding:14px; margin-top:16px; font-size:12px; }
+        .demo-creds h4 { color:var(--primary-color); margin-bottom:8px; }
+        .demo-creds table { width:100%; border-collapse:collapse; }
+        .demo-creds td { padding:3px 6px; }
+        .demo-creds td:first-child { font-weight:600; color:#555; }
+        .login-logo { text-align:center; font-size:48px; margin-bottom:10px; }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-logo">🏛️</div>
+            <h1>University Management System</h1>
+            <p class="login-subtitle">AI-Integrated Smart University ERP</p>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="role">Select Role</label>
+                    <select id="role" required>
+                        <option value="">-- Select Role --</option>
+                        <option value="student">Student</option>
+                        <option value="faculty">Faculty</option>
+                        <option value="admin">Admin</option>
+                        <option value="principal">Principal</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="userId">Username / Roll No / Employee ID</label>
+                    <input type="text" id="userId" placeholder="Enter your username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" id="loginBtn">Login</button>
+            </form>
+            <div id="loginMessage" class="mt-20"></div>
+            <div class="demo-creds">
+                <h4>Demo Credentials</h4>
+                <table>
+                    <tr><td>Student (CS001)</td><td>CS001 / 15052003</td></tr>
+                    <tr><td>Student (CS002)</td><td>CS002 / 20082003</td></tr>
+                    <tr><td>Faculty (HOD CS)</td><td>EMP201 / EMP201@2025</td></tr>
+                    <tr><td>Admin</td><td>admin / admin@2025</td></tr>
+                    <tr><td>Principal</td><td>principal / principal@2025</td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const role = document.getElementById('role').value;
+            const userId = document.getElementById('userId').value.trim();
+            const password = document.getElementById('password').value.trim();
+            const btn = document.getElementById('loginBtn');
+            const msg = document.getElementById('loginMessage');
+
+            if (!role || !userId || !password) {
+                msg.innerHTML = '<div class="alert alert-danger">Please fill in all fields.</div>';
+                return;
+            }
+
+            btn.textContent = 'Logging in...';
+            btn.disabled = true;
+
+            try {
+                const res = await fetch('http://localhost:5000/api/auth/login', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({username: userId, password: password})
+                });
+                const data = await res.json();
+
+                if (data.error) {
+                    msg.innerHTML = `<div class="alert alert-danger">❌ ${data.error}</div>`;
+                    btn.textContent = 'Login';
+                    btn.disabled = false;
+                    return;
+                }
+
+                // Validate role matches
+                const serverRole = data.role;
+                const roleMap = {'student':'student','faculty':'faculty','hod':'faculty','admin':'admin','principal':'principal'};
+                if (roleMap[serverRole] !== role && serverRole !== role) {
+                    msg.innerHTML = `<div class="alert alert-danger">❌ Role mismatch. You are registered as <strong>${serverRole}</strong>.</div>`;
+                    btn.textContent = 'Login';
+                    btn.disabled = false;
+                    return;
+                }
+
+                // Store session
+                sessionStorage.setItem('userRole', serverRole);
+                sessionStorage.setItem('userId', data.ref_id || userId);
+                sessionStorage.setItem('userName', data.name || userId);
+                sessionStorage.setItem('rollNo', data.roll_no || userId);
+                sessionStorage.setItem('deptId', data.dept_id || '');
+
+                msg.innerHTML = `<div class="alert alert-success">✅ Welcome, ${data.name}! Redirecting...</div>`;
+
+                setTimeout(() => {
+                    switch(serverRole) {
+                        case 'student': window.location.href = 'pages/student_dashboard.html'; break;
+                        case 'faculty': case 'hod': window.location.href = 'pages/faculty_dashboard.html'; break;
+                        case 'admin': window.location.href = 'pages/admin_panel.html'; break;
+                        case 'principal': window.location.href = 'pages/principal_dashboard.html'; break;
+                        default: window.location.href = 'pages/admin_panel.html';
+                    }
+                }, 800);
+            } catch(err) {
+                msg.innerHTML = '<div class="alert alert-danger">⚠️ Cannot connect to server. Make sure the backend is running on port 5000.</div>';
+                btn.textContent = 'Login';
+                btn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

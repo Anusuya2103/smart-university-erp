@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Dashboard - University Management System</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="avatar">F</div>
+                <h2>Faculty Portal</h2>
+                <p>Welcome, Faculty</p>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#overview" class="active" data-section="overview">📊 Overview</a>
+                <a href="#my-students" data-section="my-students">👥 My Students</a>
+                <a href="#enter-results" data-section="enter-results">✏️ Enter Results</a>
+                <a href="#at-risk" data-section="at-risk">⚠️ At-Risk Students</a>
+                <a href="#toppers" data-section="toppers">🏆 Toppers</a>
+                <a href="#courses" data-section="courses">📚 Courses</a>
+                <a href="#my-roles" data-section="my-roles">🎯 My Roles</a>
+                <a href="#my-timetable" data-section="my-timetable">📅 My Timetable</a>
+                <a href="../index.html" onclick="sessionStorage.clear();" class="logout-link">🚪 Logout</a>
+            </nav>
+        </div>
+
+        <div class="main-content">
+            <!-- Overview -->
+            <section id="overview">
+                <div class="page-header">
+                    <h1>Faculty Dashboard 👨‍🏫</h1>
+                    <p class="subtitle">Academic Year 2025-26</p>
+                </div>
+                <div class="stats-container">
+                    <div class="stat-card blue"><div class="stat-icon">👥</div><h3>Total Students</h3><div class="value" id="ovTotalStudents">-</div></div>
+                    <div class="stat-card orange"><div class="stat-icon">⚠️</div><h3>At-Risk Students</h3><div class="value" id="ovAtRisk">-</div></div>
+                    <div class="stat-card green"><div class="stat-icon">📚</div><h3>Total Courses</h3><div class="value" id="ovCourses">-</div></div>
+                    <div class="stat-card purple"><div class="stat-icon">📝</div><h3>Results Entered</h3><div class="value" id="ovResults">-</div></div>
+                </div>
+                <div class="table-container">
+                    <h2>Department Performance</h2>
+                    <table>
+                        <thead><tr><th>Department</th><th>Students</th><th>Avg Marks</th><th>Pass %</th><th>Pass</th><th>Fail</th></tr></thead>
+                        <tbody id="deptOverview"><tr><td colspan="6" class="loading">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- My Students (Tutor View) -->
+            <section id="my-students" class="hidden">
+                <div class="page-header">
+                    <h1>👥 My Mentees</h1>
+                    <p class="subtitle">Students assigned to you as tutor/mentor</p>
+                </div>
+                <div class="stats-container" id="tutorSummaryCards"></div>
+                <div class="table-container">
+                    <table>
+                        <thead><tr><th>Roll No</th><th>Name</th><th>Dept</th><th>Sem</th><th>CGPA</th><th>Attendance</th><th>Arrears</th><th>Fees Due</th><th>Status</th><th>Notes</th></tr></thead>
+                        <tbody id="myStudentsTable"><tr><td colspan="10" class="loading">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- My Roles -->
+            <section id="my-roles" class="hidden">
+                <div class="page-header">
+                    <h1>🎯 My Roles & Responsibilities</h1>
+                    <p class="subtitle">All roles assigned to you in the department</p>
+                </div>
+                <div class="table-container">
+                    <h2>Assigned Roles</h2>
+                    <table>
+                        <thead><tr><th>Role</th><th>Department</th><th>Class/Batch</th><th>Details</th></tr></thead>
+                        <tbody id="myRolesTable"><tr><td colspan="4" class="loading">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+                <div class="table-container">
+                    <h2>My Workload — 2025-26</h2>
+                    <table>
+                        <thead><tr><th>Course Code</th><th>Course Name</th><th>Semester</th><th>Section</th><th>Type</th><th>Hours/Week</th></tr></thead>
+                        <tbody id="myWorkloadTable"><tr><td colspan="6" class="loading">Loading...</td></tr></tbody>
+                    </table>
+                    <div id="totalHoursCard" style="padding:15px;font-weight:600;color:var(--primary-color);"></div>
+                </div>
+            </section>
+            <!-- My Timetable -->
+            <section id="my-timetable" class="hidden">
+                <div class="page-header">
+                    <h1>📅 My Teaching Timetable</h1>
+                    <p class="subtitle">Your weekly class schedule — 2025-26</p>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead><tr><th>Day</th><th>Time</th><th>Course</th><th>Course Name</th><th>Semester</th><th>Room</th></tr></thead>
+                        <tbody id="facultyTimetableTable"><tr><td colspan="6" class="loading">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Enter Results -->
+            <section id="enter-results" class="hidden">
+                <div class="page-header">
+                    <h1>✏️ Enter Exam Results</h1>
+                    <p class="subtitle">Grade is auto-assigned by Oracle trigger</p>
+                </div>
+                <div class="form-card">
+                    <h2>Add New Result</h2>
+                    <div class="alert alert-info">Grade will be auto-assigned: O(≥90), A+(≥80), A(≥70), B+(≥60), B(≥50), C(≥40), F(&lt;40)</div>
+                    <form id="resultForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Student ID</label>
+                                <input type="number" id="studentId" required placeholder="e.g. 1001">
+                            </div>
+                            <div class="form-group">
+                                <label>Course</label>
+                                <select id="courseId" required><option value="">-- Select Course --</option></select>
+                            </div>
+                            <div class="form-group">
+                                <label>Exam Type</label>
+                                <select id="examType" required>
+                                    <option value="">-- Select --</option>
+                                    <option value="mid-term">Mid Term</option>
+                                    <option value="final">Final</option>
+                                    <option value="assignment">Assignment</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Marks Obtained</label>
+                                <input type="number" id="marksObtained" required placeholder="0-100" min="0" max="100" step="0.01">
+                            </div>
+                            <div class="form-group">
+                                <label>Max Marks</label>
+                                <input type="number" id="maxMarks" required value="100">
+                            </div>
+                            <div class="form-group">
+                                <label>Semester</label>
+                                <input type="number" id="semester" required placeholder="1-8">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Academic Year</label>
+                                <input type="text" id="academicYear" required value="2025-26">
+                            </div>
+                            <div class="form-group">
+                                <label>Exam Date</label>
+                                <input type="date" id="examDate" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-success">Submit Result</button>
+                    </form>
+                    <div id="resultMessage" class="mt-20"></div>
+                </div>
+                <div class="table-container">
+                    <h2>All Results (Student 1001)</h2>
+                    <table>
+                        <thead><tr><th>Student ID</th><th>Course</th><th>Exam Type</th><th>Marks</th><th>Grade</th><th>Date</th></tr></thead>
+                        <tbody id="recentResults"><tr><td colspan="6" class="loading">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- At-Risk -->
+            <section id="at-risk" class="hidden">
+                <div class="page-header">
+                    <h1>⚠️ At-Risk Students</h1>
+                    <p class="subtitle">Students with attendance &lt; 75% or average marks &lt; 50%</p>
+                </div>
+                <div class="alert alert-warning">These students need immediate academic intervention.</div>
+                <div class="table-container">
+                    <table>
+                        <thead><tr><th>Roll No</th><th>Name</th><th>Department</th><th>Attendance %</th><th>Avg Marks</th><th>Risk Level</th></tr></thead>
+                        <tbody id="atRiskTable"><tr><td colspan="6" class="loading">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Toppers -->
+            <section id="toppers" class="hidden">
+                <div class="page-header">
+                    <h1>🏆 Course Toppers</h1>
+                </div>
+                <div class="form-group" style="max-width:200px;margin-bottom:20px;">
+                    <label>Filter by Year</label>
+                    <select id="yearFilter" onchange="loadToppers()">
+                        <option value="">All Years</option>
+                        <option value="2025-26" selected>2025-26</option>
+                        <option value="2024-25">2024-25</option>
+                    </select>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead><tr><th>Course Code</th><th>Course Name</th><th>Department</th><th>Roll No</th><th>Topper</th><th>Marks</th><th>Grade</th><th>Year</th></tr></thead>
+                        <tbody id="toppersTable"><tr><td colspan="8" class="loading">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Courses -->
+            <section id="courses" class="hidden">
+                <div class="page-header">
+                    <h1>📚 All Courses</h1>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead><tr><th>Code</th><th>Course Name</th><th>Department</th><th>Credits</th><th>Semester</th><th>Type</th><th>Max Students</th></tr></thead>
+                        <tbody id="coursesTable"><tr><td colspan="7" class="loading">Loading...</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script>
+        async function loadOverview() {
+            const summary = await getDashboardSummary();
+            if (summary) {
+                document.getElementById('ovTotalStudents').textContent = summary.total_students;
+                document.getElementById('ovCourses').textContent = summary.total_courses;
+                const deptData = summary.department_summary || [];
+                document.getElementById('deptOverview').innerHTML = deptData.map(d => `<tr>
+                    <td><strong>${d.dept_name}</strong></td>
+                    <td>${d.total_students || 0}</td>
+                    <td>${d.avg_marks || '-'}</td>
+                    <td>${d.pass_percentage || 0}%</td>
+                    <td><span class="badge badge-pass">${d.pass_count || 0}</span></td>
+                    <td><span class="badge badge-fail">${d.fail_count || 0}</span></td>
+                </tr>`).join('') || '<tr><td colspan="6" class="text-center">No data</td></tr>';
+            }
+            const atRisk = await getAtRiskStudents();
+            document.getElementById('ovAtRisk').textContent = atRisk.length;
+            const results = await getStudentResults(1001);
+            document.getElementById('ovResults').textContent = results.length;
+        }
+
+        async function loadEnterResults() {
+            const courses = await getCourses();
+            document.getElementById('courseId').innerHTML = '<option value="">-- Select Course --</option>' +
+                courses.map(c => `<option value="${c.course_id}">${c.course_code} - ${c.course_name}</option>`).join('');
+            loadRecentResults();
+        }
+
+        document.getElementById('resultForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const data = {
+                student_id: parseInt(document.getElementById('studentId').value),
+                course_id: parseInt(document.getElementById('courseId').value),
+                exam_type: document.getElementById('examType').value,
+                marks_obtained: parseFloat(document.getElementById('marksObtained').value),
+                max_marks: parseFloat(document.getElementById('maxMarks').value),
+                semester: parseInt(document.getElementById('semester').value),
+                academic_year: document.getElementById('academicYear').value,
+                exam_date: document.getElementById('examDate').value
+            };
+            const result = await addResult(data);
+            const msg = document.getElementById('resultMessage');
+            if (result.error) {
+                msg.innerHTML = `<div class="alert alert-danger">Error: ${result.error}</div>`;
+            } else {
+                msg.innerHTML = `<div class="alert alert-success">${result.message}</div>`;
+                this.reset();
+                document.getElementById('academicYear').value = '2025-26';
+                loadRecentResults();
+            }
+        });
+
+        async function loadRecentResults() {
+            const results = await getStudentResults(1001);
+            document.getElementById('recentResults').innerHTML = results.length ?
+                results.map(r => `<tr>
+                    <td>${r.student_id}</td>
+                    <td>${r.course_code} - ${r.course_name}</td>
+                    <td><span class="badge badge-info">${r.exam_type}</span></td>
+                    <td>${r.marks_obtained}/${r.max_marks}</td>
+                    <td>${gradeBadge(r.grade)}</td>
+                    <td>${formatDate(r.exam_date)}</td>
+                </tr>`).join('') :
+                '<tr><td colspan="6" class="text-center">No results found</td></tr>';
+        }
+
+        async function loadAtRisk() {
+            const students = await getAtRiskStudents();
+            document.getElementById('atRiskTable').innerHTML = students.length ?
+                students.map(s => `<tr class="at-risk-row">
+                    <td>${s.roll_no}</td>
+                    <td>${s.student_name}</td>
+                    <td>${s.dept_name}</td>
+                    <td>${s.attendance_pct != null ? s.attendance_pct + '%' : 'N/A'}</td>
+                    <td>${s.avg_marks != null ? s.avg_marks + '%' : 'N/A'}</td>
+                    <td>${s.avg_marks < 40 ? '<span class="badge badge-fail">High Risk</span>' : '<span class="badge badge-overdue">Medium Risk</span>'}</td>
+                </tr>`).join('') :
+                '<tr><td colspan="6" class="text-center">No at-risk students 🎉</td></tr>';
+        }
+
+        async function loadToppers() {
+            const year = document.getElementById('yearFilter').value;
+            const toppers = await getToppers(year || null);
+            document.getElementById('toppersTable').innerHTML = toppers.length ?
+                toppers.map(t => `<tr>
+                    <td><strong>${t.course_code}</strong></td>
+                    <td>${t.course_name}</td>
+                    <td>${t.dept_name}</td>
+                    <td>${t.roll_no}</td>
+                    <td>🏆 ${t.topper_name}</td>
+                    <td><strong>${t.highest_marks}</strong></td>
+                    <td>${gradeBadge(t.grade)}</td>
+                    <td>${t.academic_year}</td>
+                </tr>`).join('') :
+                '<tr><td colspan="8" class="text-center">No toppers found</td></tr>';
+        }
+
+        async function loadCourses() {
+            const courses = await getCourses();
+            document.getElementById('coursesTable').innerHTML = courses.length ?
+                courses.map(c => `<tr>
+                    <td><strong>${c.course_code}</strong></td>
+                    <td>${c.course_name}</td>
+                    <td>${c.dept_name}</td>
+                    <td>${c.credits}</td>
+                    <td>Sem ${c.semester}</td>
+                    <td><span class="badge badge-info">${c.course_type}</span></td>
+                    <td>${c.max_students}</td>
+                </tr>`).join('') :
+                '<tr><td colspan="7" class="text-center">No courses found</td></tr>';
+        }
+
+        document.querySelectorAll('.sidebar-nav a[data-section]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const section = this.getAttribute('data-section');
+                document.querySelectorAll('.sidebar-nav a').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+                document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
+                document.getElementById(section).classList.remove('hidden');
+                if (section === 'overview') loadOverview();
+                if (section === 'my-students') loadMyStudents();
+                if (section === 'enter-results') loadEnterResults();
+                if (section === 'at-risk') loadAtRisk();
+                if (section === 'toppers') loadToppers();
+                if (section === 'courses') loadCourses();
+                if (section === 'my-roles') loadMyRoles();
+                if (section === 'my-timetable') loadFacultyTimetable();
+            });
+        });
+
+        const FACULTY_ID = 201; // Demo faculty ID
+
+        async function loadMyStudents() {
+            const data = await fetch(`http://localhost:5000/api/hierarchy/tutor/${FACULTY_ID}/students`).then(r=>r.json());
+            const atRisk = data.filter(s=>(s.active_arrears||0)>0||(s.att_pct||100)<75).length;
+            const feesDue = data.filter(s=>(s.overdue_fees||0)>0).length;
+            document.getElementById('tutorSummaryCards').innerHTML = `
+                <div class="stat-card blue"><div class="stat-icon">👥</div><h3>My Mentees</h3><div class="value">${data.length}</div></div>
+                <div class="stat-card orange"><div class="stat-icon">⚠️</div><h3>At Risk</h3><div class="value">${atRisk}</div></div>
+                <div class="stat-card red"><div class="stat-icon">💳</div><h3>Fees Due</h3><div class="value">${feesDue}</div></div>
+                <div class="stat-card green"><div class="stat-icon">🎯</div><h3>Avg CGPA</h3><div class="value">${data.length?( data.filter(s=>s.cgpa).reduce((a,s)=>a+(s.cgpa||0),0)/data.filter(s=>s.cgpa).length).toFixed(2):'N/A'}</div></div>
+            `;
+            document.getElementById('myStudentsTable').innerHTML = data.length ?
+                data.map(s => {
+                    const isRisk = (s.active_arrears||0)>0||(s.att_pct||100)<75;
+                    return `<tr class="${isRisk?'at-risk-row':''}">
+                        <td><strong>${s.roll_no}</strong></td>
+                        <td>${s.student_name}</td>
+                        <td>${s.dept_name}</td>
+                        <td>Sem ${s.semester}</td>
+                        <td><strong>${s.cgpa||'N/A'}</strong></td>
+                        <td>${s.att_pct!=null?s.att_pct+'%':'N/A'}</td>
+                        <td>${(s.active_arrears||0)>0?'<span class="badge badge-fail">'+s.active_arrears+' arrear(s)</span>':'<span class="badge badge-pass">Clear</span>'}</td>
+                        <td>${(s.overdue_fees||0)>0?'<span class="badge badge-overdue">'+s.overdue_fees+' due</span>':'<span class="badge badge-pass">Clear</span>'}</td>
+                        <td>${statusBadge(s.student_status)}</td>
+                        <td style="font-size:11px;max-width:150px">${s.notes||'-'}</td>
+                    </tr>`;
+                }).join('') :
+                '<tr><td colspan="10" class="text-center">No students assigned to you as tutor</td></tr>';
+        }
+
+        async function loadMyRoles() {
+            const [roles, workload] = await Promise.all([
+                fetch(`http://localhost:5000/api/hierarchy/faculty/${FACULTY_ID}/roles`).then(r=>r.json()),
+                fetch(`http://localhost:5000/api/hierarchy/workload/${FACULTY_ID}`).then(r=>r.json())
+            ]);
+            const roleLabels = {'hod':'👑 HOD','class_incharge':'📋 Class Incharge','tutor':'👨‍🏫 Tutor/Mentor','placement_coord':'💼 Placement Coordinator','gate_coord':'📐 GATE Coordinator','exam_cell':'📝 Exam Cell Incharge','research_coord':'🔬 Research Coordinator','lab_incharge':'🔧 Lab Incharge','nss_officer':'🌿 NSS Officer','ncc_officer':'⚔️ NCC Officer','sports_coord':'🏅 Sports Coordinator','cultural_coord':'🎭 Cultural Coordinator','anti_ragging':'🛡️ Anti-Ragging','iqac_coord':'✅ IQAC Coordinator','industry_liaison':'🏭 Industry Liaison','admission_incharge':'🎓 Admission Incharge'};
+            document.getElementById('myRolesTable').innerHTML = roles.length ?
+                roles.map(r=>`<tr>
+                    <td><span class="badge badge-info">${roleLabels[r.role_type]||r.role_type}</span></td>
+                    <td>${r.dept_id?'Dept '+r.dept_id:'College Level'}</td>
+                    <td>${r.year_or_class||'-'}</td>
+                    <td>${r.additional_info||'-'}</td>
+                </tr>`).join('') :
+                '<tr><td colspan="4" class="text-center">No roles assigned</td></tr>';
+            const subjects = workload.subjects || [];
+            document.getElementById('myWorkloadTable').innerHTML = subjects.length ?
+                subjects.map(w=>`<tr>
+                    <td><strong>${w.course_code}</strong></td>
+                    <td>${w.course_name}</td>
+                    <td>Sem ${w.course_semester}</td>
+                    <td>${w.section}</td>
+                    <td><span class="badge badge-info">${w.workload_type}</span></td>
+                    <td>${w.hours_per_week} hrs</td>
+                </tr>`).join('') :
+                '<tr><td colspan="6" class="text-center">No workload assigned</td></tr>';
+            document.getElementById('totalHoursCard').textContent = `Total Teaching Hours: ${workload.total_hours_per_week || 0} hours/week`;
+        }
+
+        async function loadFacultyTimetable() {
+            // Get all timetable slots where this faculty teaches
+            const res = await fetch('http://localhost:5000/api/dashboard/timetable');
+            const all = await res.json();
+            const mine = all.filter(t => t.faculty_name && t.faculty_name.includes('John')); // Demo: filter by faculty
+            const days = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
+            const sorted = mine.sort((a,b) => days.indexOf(a.day_of_week)-days.indexOf(b.day_of_week) || a.start_time.localeCompare(b.start_time));
+            document.getElementById('facultyTimetableTable').innerHTML = sorted.length ?
+                sorted.map(t=>`<tr>
+                    <td><strong>${t.day_of_week}</strong></td>
+                    <td>${t.start_time} – ${t.end_time}</td>
+                    <td><strong>${t.course_code}</strong></td>
+                    <td>${t.course_name}</td>
+                    <td>Sem ${t.semester}</td>
+                    <td><span class="badge ${t.room_no.includes('LAB')?'badge-aplus':'badge-info'}">${t.room_no}</span></td>
+                </tr>`).join('') :
+                '<tr><td colspan="6" class="text-center">No timetable slots found</td></tr>';
+        }
+
+        loadOverview();
+    </script>
+</body>
+</html>

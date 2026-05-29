@@ -1,0 +1,23 @@
+services:
+  oracle-db:
+    image: container-registry.oracle.com/database/express:21.3.0-xe
+    container_name: university_oracle
+    environment:
+      - ORACLE_PDB=XEPDB1
+      - ORACLE_PWD=oracle123
+    ports:
+      - "1521:1521"
+    volumes:
+      - oracle_data:/opt/oracle/oradata
+      - ./database/schema:/opt/schema
+      - ./database/seeds:/opt/seeds
+      - ./database/roles:/opt/roles
+      - ./database/views:/opt/views
+      - ./database/cursors:/opt/cursors
+      - ./database/triggers:/opt/triggers
+      - ./database/procedures:/opt/procedures
+    shm_size: 2g
+    restart: unless-stopped
+
+volumes:
+  oracle_data:
