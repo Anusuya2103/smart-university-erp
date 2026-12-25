@@ -55,6 +55,11 @@ Development demo accounts:
 
 Demo credentials are for local demonstration only. Replace or disable them in every non-development environment.
 
+### Recorded Demo
+
+- [`demo/demo.mp4`](demo/demo.mp4) — 1280×720 real browser walkthrough with synchronized narration.
+- The video demonstrates login, student identity resolution, and student dashboard navigation.
+
 ## Run Locally
 
 ### Docker Demo

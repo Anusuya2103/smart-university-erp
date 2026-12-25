@@ -62,7 +62,7 @@
 - No real seed-data authentication session was executed.
 - No database CRUD or role dashboard workflow was claimed as passed.
 - The risk model uses synthetic training data and is not an evaluated real-world academic outcome model.
-- No video recording tool was available for a narrated end-to-end recording.
+- The recorded demo covers the student login and dashboard flow; multi-role end-to-end recording remains to be performed.
 
 ## Final Notes
 

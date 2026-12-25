@@ -126,12 +126,10 @@ Spring Boot and the Python AI microservice started locally. The browser-loaded l
 
 ## 14. Demo Status
 
-No narrated video was recorded. Two real screenshots are stored in `demo/screenshots/`:
+A 1280×720 narrated browser demo is available at `demo/demo.mp4`. It was recorded from the real running application and demonstrates login, student identity resolution, and dashboard navigation. Two screenshots remain in `demo/screenshots/`:
 
 - `demo/screenshots/login.png`
 - `demo/screenshots/login-error.png`
-
-A complete scene-by-scene demonstration script is available in `docs/demo_script.md`.
 
 ## 15. Remaining Limitations
 
@@ -140,8 +138,6 @@ A complete scene-by-scene demonstration script is available in `docs/demo_script
 - Cross-entity student/faculty ownership authorization needs service-level tests.
 - Static dashboards are maintainable but large and repetitive.
 - ML model is synthetic and not production validated.
-- No genuine video narration or end-to-end role workflow was recorded.
-- Database migration tooling should replace repeated ad hoc SQL scripts.
 
 ## 16. Recommended Future Work
 
