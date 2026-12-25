@@ -75,17 +75,26 @@ public class AuthController {
         response.put("role", role);
         response.put("ref_id", refId);
 
-        if ("student".equals(role) && refId != null) {
-            db.queryOne("SELECT first_name||' '||last_name AS name, roll_no, dept_id, semester FROM students WHERE student_id=?",
-                ((Number) refId).intValue()).ifPresent(s -> {
+        if ("student".equals(role)) {
+            Optional<Map<String, Object>> student = db.queryOne("""
+                SELECT student_id, first_name||' '||last_name AS name, roll_no, dept_id, semester
+                FROM students
+                WHERE roll_no=? OR student_id=?
+            """, username, ((Number) refId).intValue());
+            student.ifPresent(s -> {
+                response.put("ref_id", s.get("student_id"));
                 response.put("name", s.get("name"));
                 response.put("roll_no", s.get("roll_no"));
                 response.put("dept_id", s.get("dept_id"));
                 response.put("semester", s.get("semester"));
             });
-        } else if (("faculty".equals(role) || "hod".equals(role)) && refId != null) {
-            db.queryOne("SELECT first_name||' '||last_name AS name, employee_id, dept_id FROM faculty WHERE faculty_id=?",
-                ((Number) refId).intValue()).ifPresent(f -> {
+        } else if (("faculty".equals(role) || "hod".equals(role))) {
+            db.queryOne("""
+                SELECT faculty_id, first_name||' '||last_name AS name, employee_id, dept_id
+                FROM faculty
+                WHERE employee_id=? OR faculty_id=?
+            """, username, ((Number) refId).intValue()).ifPresent(f -> {
+                response.put("ref_id", f.get("faculty_id"));
                 response.put("name", f.get("name"));
                 response.put("employee_id", f.get("employee_id"));
                 response.put("dept_id", f.get("dept_id"));
@@ -142,6 +151,30 @@ public class AuthController {
         response.put("username", username);
         response.put("role", user.get("role"));
         response.put("ref_id", user.get("ref_id"));
+
+        String role = String.valueOf(user.get("role"));
+        if ("student".equals(role)) {
+            db.queryOne("""
+                SELECT student_id, first_name||' '||last_name AS name, roll_no, dept_id, semester
+                FROM students WHERE roll_no=? OR student_id=?
+            """, username, ((Number) user.get("ref_id")).intValue()).ifPresent(profile -> {
+                response.put("ref_id", profile.get("student_id"));
+                response.put("name", profile.get("name"));
+                response.put("roll_no", profile.get("roll_no"));
+                response.put("dept_id", profile.get("dept_id"));
+                response.put("semester", profile.get("semester"));
+            });
+        } else if ("faculty".equals(role) || "hod".equals(role)) {
+            db.queryOne("""
+                SELECT faculty_id, first_name||' '||last_name AS name, employee_id, dept_id
+                FROM faculty WHERE employee_id=? OR faculty_id=?
+            """, username, ((Number) user.get("ref_id")).intValue()).ifPresent(profile -> {
+                response.put("ref_id", profile.get("faculty_id"));
+                response.put("name", profile.get("name"));
+                response.put("employee_id", profile.get("employee_id"));
+                response.put("dept_id", profile.get("dept_id"));
+            });
+        }
         return ResponseEntity.ok(response);
     }
 }

@@ -69,3 +69,17 @@
 - Java Maven suite: 1 test passed.
 - Python pytest suite: 7 tests passed.
 - Live invalid login request: HTTP 503 with `Authentication service temporarily unavailable` behavior after Oracle was confirmed unavailable.
+
+## Transformation Verification Update — 2026-12-25
+
+| Check | Executed result |
+|---|---|
+| Oracle 21c XE schema | Passed — 45 tables found in `UNI_ADMIN` |
+| Spring health endpoint | Passed — HTTP 200 with `database: connected` |
+| Student login | Passed — `CS001` resolved to actual student ID `1016`, `Amit Kumar` |
+| Session identity `/api/auth/me` | Passed — returned resolved student profile and ref ID |
+| Student dashboard | Passed — browser loaded profile, semester, department, and overview widgets |
+| Python suite | Passed — 7 tests |
+| Java suite | Passed — 1 test |
+
+A browser walkthrough confirmed student login and the student dashboard loaded real Oracle-backed profile data. API 403 responses observed for some optional widgets indicate endpoints were protected or not seeded, and are recorded rather than presented as successful features.

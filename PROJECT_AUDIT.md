@@ -102,3 +102,11 @@ Not yet runtime-verified: database-backed workflows requiring an operational Ora
 - No historical university outcome dataset exists, so model accuracy cannot be honestly reported.
 - Static dashboards should be migrated or modularized to improve maintainability.
 - A complete live demo cannot be claimed until the database and browser workflows are executed.
+
+## Post-Audit Verification Update — 2026-12-25
+
+- Critical identity mismatch found and fixed: stale `user_credentials.ref_id=1001` for `CS001` could not address actual student row `1016`.
+- Login and `/api/auth/me` now resolve students by roll number and actual student ID; the same pattern is used for faculty employee IDs.
+- Live Oracle 21c XE verification found 45 tables in `UNI_ADMIN`; `/api/health` returned HTTP 200 and database-connected status.
+- Browser login verified `Amit Kumar` / `CS001` and the student dashboard rendered real profile data.
+- Remaining 403 responses on optional widgets require endpoint-level ownership/seeding review and are not reported as successful features.

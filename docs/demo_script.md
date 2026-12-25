@@ -33,3 +33,11 @@
 ## Demo Recording Status
 
 A narrated video was not recorded in this environment because no Oracle-backed application session was available and the display recorder could not capture a full narrated workflow. The real login UI and database-outage behavior are documented with screenshots in `demo/screenshots/`.
+
+## Final Demo Recording Status
+
+No narrated `demo.mp4` was created in this environment. A full scene-by-scene script is maintained here, and genuine login/dashboard browser captures were reviewed. Recording remains unavailable rather than simulated.
+
+## Verified Recording Update — 2026-12-25
+
+The live application is now database-backed. Verified scenes include the login page, `CS001` authentication, `/api/auth/me` identity resolution, and the student dashboard profile loaded from Oracle. Optional widgets with 403 or no seeded data must be shown as limitations rather than successful features.

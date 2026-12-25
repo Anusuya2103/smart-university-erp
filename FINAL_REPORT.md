@@ -154,6 +154,16 @@ A complete scene-by-scene demonstration script is available in `docs/demo_script
 - Replace synthetic ML training with governed historical data and genuine metrics.
 - Record a narrated demo after database workflows are active.
 
+## Transformation Update — 2026-12-25
+
+- A live Oracle 21c XE listener and 45-table `UNI_ADMIN` schema were available for verification.
+- `/api/health` returned HTTP 200 with database-connected status.
+- Demo login `CS001 / 15052003` was executed successfully.
+- Authentication now resolves the stale credential `ref_id=1001` to the actual student record `student_id=1016`.
+- `/api/auth/me` returned the resolved profile (`Amit Kumar`, `CS001`, department 1, semester 4).
+- The real student dashboard opened in-browser and rendered profile and overview data.
+- Some optional API widgets returned 403 or empty seeded values; these were not overstated as fully verified workflows.
+
 ## Final Directory Structure
 
 ```text

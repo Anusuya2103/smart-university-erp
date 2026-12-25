@@ -169,3 +169,12 @@ The screenshots above were captured from the live application running locally. O
 The Spring Boot application and Python AI service started successfully on ports 5000 and 5001. The application root returned HTTP 200, `/index.html` loaded in a browser, `/api/health` correctly returned HTTP 503 without Oracle, and the chatbot endpoint returned an explicit database connection error rather than silently treating it as success.
 
 See [`TEST_REPORT.md`](TEST_REPORT.md) for executed results and [`PROJECT_AUDIT.md`](PROJECT_AUDIT.md) for remaining limitations.
+
+## Verified Runtime Snapshot (2026-12-25)
+
+- Oracle 21c XE: `UNI_ADMIN` schema available with 45 tables.
+- `/api/health`: HTTP 200, database connected.
+- Live browser login: `CS001 / 15052003` resolved to student ID `1016` (`Amit Kumar`).
+- `/api/auth/me`: returned resolved student profile data.
+- Student dashboard: real profile, department, roll number, semester, and overview widgets loaded.
+- Optional dashboard APIs with no seeded data or role restrictions remain limitations; see `TEST_REPORT.md`.
