@@ -32,4 +32,4 @@
 
 ## Recorded Demo Status
 
-A real 1280×720 narrated browser demo is available at [`../demo/demo.mp4`](../demo/demo.mp4).
+A complete 1920×1080 narrated browser demo is available at [`../demo/product_demo.mp4`](../demo/product_demo.mp4). Supporting files are in `demo/narration_script.md`, `demo/storyboard.md`, `demo/feature_inventory.md`, and `demo/DEMO_REPORT.md`.

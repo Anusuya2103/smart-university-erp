@@ -10,7 +10,7 @@
   },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "demo:record": "node demo/record_demo.js"
+    "demo:record": "node demo/record_product_demo.js"
   },
   "keywords": [],
   "author": "",

@@ -55,10 +55,15 @@ Development demo accounts:
 
 Demo credentials are for local demonstration only. Replace or disable them in every non-development environment.
 
-### Recorded Demo
+### Complete Product Demo
 
-- [`demo/demo.mp4`](demo/demo.mp4) — 1280×720 real browser walkthrough with synchronized narration.
-- The video demonstrates login, student identity resolution, and student dashboard navigation.
+[![Smart University ERP product demo](demo/thumbnail.png)](demo/product_demo.mp4)
+
+- [`demo/product_demo.mp4`](demo/product_demo.mp4) — complete 1920×1080, 30 FPS narrated browser walkthrough.
+- [`demo/narration_script.md`](demo/narration_script.md) — timestamped narration.
+- [`demo/storyboard.md`](demo/storyboard.md) — scene-by-scene storyboard.
+- [`demo/feature_inventory.md`](demo/feature_inventory.md) — verified and limited feature status.
+- [`demo/DEMO_REPORT.md`](demo/DEMO_REPORT.md) — final quality and verification report.
 
 ## Run Locally
 

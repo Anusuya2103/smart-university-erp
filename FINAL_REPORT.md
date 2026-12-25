@@ -126,7 +126,7 @@ Spring Boot and the Python AI microservice started locally. The browser-loaded l
 
 ## 14. Demo Status
 
-A 1280×720 narrated browser demo is available at `demo/demo.mp4`. It was recorded from the real running application and demonstrates login, student identity resolution, and dashboard navigation. Two screenshots remain in `demo/screenshots/`:
+A 1920×1080, 30 FPS narrated browser product demo is available at `demo/product_demo.mp4`. It demonstrates the full role-based application walkthrough. Supporting screenshots remain in `demo/screenshots/`:
 
 - `demo/screenshots/login.png`
 - `demo/screenshots/login-error.png`
