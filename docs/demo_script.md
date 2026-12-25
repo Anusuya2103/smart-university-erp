@@ -29,3 +29,7 @@
 - Explain the Spring Boot/JDBC backend and role-protected API.
 - Explain the Python AI/risk microservice and rule-based chatbot fallback.
 - Explain Dockerized deployment and CI automation.
+
+## Demo Recording Status
+
+A narrated video was not recorded in this environment because no Oracle-backed application session was available and the display recorder could not capture a full narrated workflow. The real login UI and database-outage behavior are documented with screenshots in `demo/screenshots/`.

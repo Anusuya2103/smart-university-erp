@@ -1,6 +1,7 @@
 package com.university.controller;
 
 import com.university.util.JdbcUtil;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.RestTemplate;
@@ -17,15 +18,18 @@ public class AiController {
 
     private final JdbcUtil db;
     private final RestTemplate restTemplate = new RestTemplate();
-    private static final String AI_SERVICE = "http://localhost:5001/api/ai";
+    private final String aiServiceUrl;
 
-    public AiController(JdbcUtil db) { this.db = db; }
+    public AiController(JdbcUtil db, @Value("${ai.service.url:http://localhost:5001}") String aiServiceUrl) {
+        this.db = db;
+        this.aiServiceUrl = aiServiceUrl;
+    }
 
     @GetMapping("/predict/{studentId}")
     public ResponseEntity<?> predictRisk(@PathVariable int studentId) {
         try {
             return ResponseEntity.ok(
-                restTemplate.getForObject(AI_SERVICE + "/predict/" + studentId, Map.class));
+                restTemplate.getForObject(aiServiceUrl + "/api/ai/predict/" + studentId, Map.class));
         } catch (Exception e) {
             return ResponseEntity.ok(ruleBasedRisk(studentId));
         }
@@ -35,7 +39,7 @@ public class AiController {
     public ResponseEntity<?> predictAll() {
         try {
             return ResponseEntity.ok(
-                restTemplate.getForObject(AI_SERVICE + "/predict/all", List.class));
+                restTemplate.getForObject(aiServiceUrl + "/api/ai/predict/all", List.class));
         } catch (Exception e) {
             return ResponseEntity.ok(ruleBasedRiskAll());
         }
@@ -48,10 +52,10 @@ public class AiController {
             headers.setContentType(MediaType.APPLICATION_JSON);
             HttpEntity<Map<String, Object>> request = new HttpEntity<>(data, headers);
             return ResponseEntity.ok(
-                restTemplate.postForObject(AI_SERVICE + "/chat", request, Map.class));
+                restTemplate.postForObject(aiServiceUrl + "/api/ai/chat", request, Map.class));
         } catch (Exception e) {
             return ResponseEntity.ok(Map.of(
-                "response", "AI service unavailable. Start the Python AI service on port 5001.",
+                "response", "AI service unavailable. Start the Python AI service.",
                 "intent_detected", false
             ));
         }
@@ -61,7 +65,7 @@ public class AiController {
     public ResponseEntity<?> summary(@PathVariable int studentId) {
         try {
             return ResponseEntity.ok(
-                restTemplate.getForObject(AI_SERVICE + "/summary/" + studentId, Map.class));
+                restTemplate.getForObject(aiServiceUrl + "/api/ai/summary/" + studentId, Map.class));
         } catch (Exception e) {
             return ResponseEntity.ok(ruleBasedRisk(studentId));
         }

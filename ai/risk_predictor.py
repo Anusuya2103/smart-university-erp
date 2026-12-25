@@ -69,18 +69,38 @@ def _load_model():
         return train_model()
     return joblib.load(MODEL_PATH), joblib.load(SCALER_PATH)
 
+def _validate_feature(name, value, minimum, maximum):
+    """Validate and normalize a numeric model input."""
+    if value is None:
+        return minimum
+    try:
+        number = float(value)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"{name} must be numeric") from exc
+    if not np.isfinite(number):
+        raise ValueError(f"{name} must be finite")
+    if number < minimum or number > maximum:
+        raise ValueError(f"{name} must be between {minimum} and {maximum}")
+    return number
+
 def predict_risk(attendance_pct, avg_marks, fail_count, overdue_fees, semester):
     """
     Predict risk level for a student.
     Returns dict with risk_level, risk_score, confidence, factors.
     """
     model, scaler = _load_model()
+    attendance_pct = _validate_feature('attendance_pct', attendance_pct, 0, 100)
+    avg_marks = _validate_feature('avg_marks', avg_marks, 0, 100)
+    fail_count = _validate_feature('fail_count', fail_count, 0, 20)
+    overdue_fees = _validate_feature('overdue_fees', overdue_fees, 0, 100)
+    semester = _validate_feature('semester', semester, 1, 12)
+
     features = np.array([[
-        attendance_pct or 0,
-        avg_marks or 0,
-        fail_count or 0,
-        overdue_fees or 0,
-        semester or 4
+        attendance_pct,
+        avg_marks,
+        fail_count,
+        overdue_fees,
+        semester
     ]])
     features_scaled = scaler.transform(features)
     prediction = model.predict(features_scaled)[0]

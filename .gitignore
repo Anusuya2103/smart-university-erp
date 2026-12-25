@@ -1,16 +1,18 @@
-# Secrets
-.env
-
-# Python
+# Python caches and test output
 __pycache__/
-*.pyc
-venv/
-.venv/
-*.egg-info/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
 
-# ML models
+# Generated ML artifacts
 ai/models/*.pkl
 ai/data/*.csv
+
+# Environment files
+.env
+.env.*
+!.env.example
 
 # Java / Maven
 java-backend/target/

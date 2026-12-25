@@ -11,3 +11,11 @@ def test_detects_fee_intent():
 
 def test_unknown_intent_falls_back():
     assert detect_intent('tell me a joke') == 'unknown'
+
+
+def test_chat_endpoint_rejects_missing_json():
+    from ai.ai_service import app
+
+    response = app.test_client().post('/api/ai/chat')
+    assert response.status_code == 400
+    assert 'JSON request body' in response.get_json()['error']

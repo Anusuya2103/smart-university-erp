@@ -33,10 +33,15 @@ public class AuthController {
             return ResponseEntity.badRequest().body(Map.of("error", "Username and password required"));
         }
 
-        Optional<Map<String, Object>> userOpt = db.queryOne("""
-            SELECT * FROM user_credentials
-            WHERE username=? AND is_active=1
-        """, username);
+        Optional<Map<String, Object>> userOpt;
+        try {
+            userOpt = db.queryOne("""
+                SELECT * FROM user_credentials
+                WHERE username=? AND is_active=1
+            """, username);
+        } catch (Exception e) {
+            return ResponseEntity.status(503).body(Map.of("error", "Authentication service temporarily unavailable"));
+        }
 
         if (userOpt.isEmpty()) {
             return ResponseEntity.status(401).body(Map.of("error", "Invalid credentials"));
@@ -112,5 +117,31 @@ public class AuthController {
         }
         SecurityContextHolder.clearContext();
         return ResponseEntity.ok(Map.of("success", true));
+    }
+
+    @GetMapping("/me")
+    public ResponseEntity<Map<String, Object>> me() {
+        var authentication = SecurityContextHolder.getContext().getAuthentication();
+        if (authentication == null || !authentication.isAuthenticated()
+                || "anonymousUser".equals(authentication.getPrincipal())) {
+            return ResponseEntity.status(401).body(Map.of("error", "Authentication required"));
+        }
+
+        String username = String.valueOf(authentication.getPrincipal());
+        Optional<Map<String, Object>> userOpt = db.queryOne("""
+            SELECT role, ref_id FROM user_credentials
+            WHERE username=? AND is_active=1
+        """, username);
+        if (userOpt.isEmpty()) {
+            return ResponseEntity.status(401).body(Map.of("error", "Authentication required"));
+        }
+
+        Map<String, Object> user = userOpt.get();
+        Map<String, Object> response = new HashMap<>();
+        response.put("authenticated", true);
+        response.put("username", username);
+        response.put("role", user.get("role"));
+        response.put("ref_id", user.get("ref_id"));
+        return ResponseEntity.ok(response);
     }
 }

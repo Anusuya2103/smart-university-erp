@@ -82,9 +82,14 @@ def predict_all():
 def chat():
     try:
         from ai.chatbot import get_chatbot_response
-        data = request.get_json()
-        message = data.get('message', '').strip()
-        student_id = int(data.get('student_id', 1001))
+        data = request.get_json(silent=True)
+        if not isinstance(data, dict):
+            return jsonify({"error": "JSON request body is required"}), 400
+        message = str(data.get('message') or '').strip()
+        try:
+            student_id = int(data.get('student_id', 1001))
+        except (TypeError, ValueError):
+            return jsonify({"error": "student_id must be an integer"}), 400
         if not message:
             return jsonify({"error": "Message is required"}), 400
         response = get_chatbot_response(message, student_id)

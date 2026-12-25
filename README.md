@@ -151,3 +151,21 @@ The risk predictor uses a small synthetic training set for demonstration. It is 
 ## License
 
 This project is intended for educational and portfolio use.
+
+## Screenshots
+
+### Login Page
+
+![Login page](demo/screenshots/login.png)
+
+### Database-Outage Error Handling
+
+![Login database outage](demo/screenshots/login-error.png)
+
+The screenshots above were captured from the live application running locally. Oracle-backed dashboards could not be exercised because no Oracle listener was available during verification.
+
+## Runtime Verification
+
+The Spring Boot application and Python AI service started successfully on ports 5000 and 5001. The application root returned HTTP 200, `/index.html` loaded in a browser, `/api/health` correctly returned HTTP 503 without Oracle, and the chatbot endpoint returned an explicit database connection error rather than silently treating it as success.
+
+See [`TEST_REPORT.md`](TEST_REPORT.md) for executed results and [`PROJECT_AUDIT.md`](PROJECT_AUDIT.md) for remaining limitations.
