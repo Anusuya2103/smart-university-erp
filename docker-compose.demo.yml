@@ -1,0 +1,50 @@
+services:
+  oracle-db:
+    image: container-registry.oracle.com/database/express:21.3.0-xe
+    environment:
+      ORACLE_PDB: XEPDB1
+      ORACLE_PWD: ${ORACLE_PWD:-change_me}
+    ports:
+      - "1521:1521"
+    volumes:
+      - oracle_data:/opt/oracle/oradata
+      - ./database:/opt/database:ro
+    shm_size: 2g
+    healthcheck:
+      test: ["CMD-SHELL", "echo 'SELECT 1 FROM dual;' | sqlplus -S / as sysdba"]
+      interval: 30s
+      timeout: 10s
+      retries: 20
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      PORT: 5000
+      DB_URL: jdbc:oracle:thin:@oracle-db:1521/XEPDB1
+      DB_USER: uni_admin
+      DB_PASS: ${DB_PASS:-change_me}
+      AI_SERVICE_URL: http://ai-service:5001
+    ports:
+      - "5000:5000"
+    depends_on:
+      oracle-db:
+        condition: service_healthy
+
+  ai-service:
+    build:
+      context: .
+      dockerfile: ai/Dockerfile
+    environment:
+      ORACLE_DSN: oracle-db:1521/XEPDB1
+      ORACLE_USER: uni_admin
+      ORACLE_PASS: ${DB_PASS:-change_me}
+    ports:
+      - "5001:5001"
+    depends_on:
+      oracle-db:
+        condition: service_healthy
+
+volumes:
+  oracle_data:

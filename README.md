@@ -1,142 +1,153 @@
-# AI-Integrated Smart University Management System
+# Smart University ERP
 
-A production-grade University ERP built with **Oracle 21c XE**, **Java Spring Boot + JDBC**, **Python AI Microservice**, and **HTML/CSS/JS** frontend.
+[![CI](https://github.com/Anusuya2103/smart-university-erp/actions/workflows/ci.yml/badge.svg)](https://github.com/Anusuya2103/smart-university-erp/actions)
 
-## Tech Stack
+A full-stack university operations platform covering academic records, admissions, placements, finance, student services, administration, and AI-assisted academic-risk analysis.
 
-| Layer | Technology |
+## Project Highlights
+
+- Five role-based experiences: student, faculty/HOD, admin, and principal.
+- Oracle 21c XE schema with sequences, views, triggers, procedures, cursors, constraints, and audit records.
+- Java 17/Spring Boot REST API with JDBC, BCrypt-compatible authentication, server-side sessions, and role-aware authorization.
+- Python AI microservice providing an explainable Random Forest student-risk score and rule-based university chatbot.
+- 46-table data model and seed/demo workflows for realistic end-to-end demonstrations.
+- Docker Compose demo environment and GitHub Actions CI.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Browser -->|HTTP / session cookie| Spring[Spring Boot API + Static UI]
+    Spring -->|JDBC| Oracle[(Oracle 21c XE)]
+    Spring -->|REST| AI[Python AI Microservice]
+    AI -->|Oracle DB access| Oracle
+```
+
+## Implemented Use Cases
+
+| Role | Key workflows |
 |---|---|
-| Database | Oracle 21c XE (Docker) — 46 tables, 500+ records |
-| Backend | Java 17 + Spring Boot 3.2 + JDBC (JdbcTemplate) |
-| AI Service | Python Flask + scikit-learn + NLP chatbot |
-| Frontend | Plain HTML5, CSS3, Vanilla JavaScript |
+| Student | Results, attendance, fees, timetable, library, hostel, transport, medical, clubs, achievements, grievance, admission documents, transcript |
+| Faculty/HOD | Academic dashboard, student-risk visibility, faculty and department workflows |
+| Admin | Student/course operations, counselling, placements, hostel, library, grievance resolution, timetable and database overview |
+| Principal | University KPIs, department performance, finance, placements, achievements, AI insights |
 
-## Project Structure
+## Unique Features
 
-```
-university_mgmt_system/
-├── java-backend/               # Spring Boot + JDBC backend
-│   ├── pom.xml
-│   └── src/main/java/com/university/
-│       ├── UniversityApplication.java
-│       ├── config/CorsConfig.java
-│       ├── util/JdbcUtil.java
-│       └── controller/
-│           ├── StudentController.java
-│           ├── CourseController.java
-│           ├── ResultController.java
-│           ├── FeeController.java
-│           ├── DashboardController.java
-│           ├── AuthController.java
-│           ├── AcademicsController.java
-│           ├── HierarchyController.java
-│           ├── PlacementController.java
-│           ├── GrievanceController.java
-│           ├── LibraryController.java
-│           ├── HostelController.java
-│           ├── EventController.java
-│           ├── CounsellingController.java
-│           ├── TransferController.java
-│           ├── TransportController.java
-│           ├── MedicalController.java
-│           ├── PrincipalController.java
-│           └── AiController.java
-│
-├── ai/                         # Python AI Microservice (port 5001)
-│   ├── ai_service.py           # Flask app — risk prediction + chatbot
-│   ├── risk_predictor.py       # RandomForest ML model
-│   └── chatbot.py              # NLP chatbot with live DB queries
-│
-├── database/
-│   ├── schema/                 # 01-09 SQL schema files
-│   └── seeds/                  # Sample data SQL files
-│
-├── frontend/
-│   ├── index.html              # Login page
-│   ├── css/style.css
-│   ├── js/api.js
-│   └── pages/
-│       ├── student_dashboard.html
-│       ├── faculty_dashboard.html
-│       ├── admin_panel.html
-│       └── principal_dashboard.html
-│
-└── .env                        # DB credentials
-```
+- **TNEA admission and counselling module:** application ranking, quota/seat matrix, allotment, and document verification.
+- **Academic-risk insights:** attendance, marks, arrears, fees, and semester features generate risk factors and recommendations.
+- **Database-first ERP design:** real Oracle views/procedures/triggers support reporting and audit behavior rather than an API-only prototype.
+- **Role-separated dashboards:** each persona receives a focused workflow and server-access controls.
+- **Cross-functional university records:** admissions connect to academics, finance, hostel, transport, health, placements, and student support.
 
-## Setup Instructions
+## Demo
 
-### Step 1: Start Oracle Database
-```bash
-docker start university_oracle
-# Or create fresh:
-docker run -d --name university_oracle \
-  -p 1521:1521 -e ORACLE_PWD=oracle123 -e ORACLE_PDB=ORCLPDB1 \
-  container-registry.oracle.com/database/express:21.3.0-xe
-```
+See [`docs/demo_script.md`](docs/demo_script.md) for the complete walkthrough.
 
-### Step 2: Start Java Backend (Spring Boot + JDBC)
-```bash
-cd java-backend
-mvn spring-boot:run
-# Runs on http://localhost:5000
-```
-
-### Step 3: Start Python AI Microservice
-```bash
-py ai/ai_service.py
-# Runs on http://localhost:5001
-```
-
-### Step 4: Open Frontend
-Open `frontend/index.html` in your browser.
-
-## Login Credentials
+Development demo accounts:
 
 | Role | Username | Password |
 |---|---|---|
-| Student | CS001 | 15052003 |
-| Student | CS002 | 20082003 |
-| Faculty/HOD | EMP201 | EMP201@2025 |
-| Admin | admin | admin@2025 |
-| Principal | principal | principal@2025 |
+| Student | `CS001` | `15052003` |
+| Faculty/HOD | `EMP201` | `EMP201@2025` |
+| Admin | `admin` | `admin@2025` |
+| Principal | `principal` | `principal@2025` |
 
-## API Endpoints (89 total)
+Demo credentials are for local demonstration only. Replace or disable them in every non-development environment.
 
-All endpoints on `http://localhost:5000/api/`
+## Run Locally
 
-| Module | Endpoints |
+### Docker Demo
+
+```bash
+cp .env.example .env
+docker compose -f docker-compose.demo.yml up --build
+```
+
+Open:
+
+- Application: http://localhost:5000
+- AI service: http://localhost:5001
+- Oracle: localhost:1521/XEPDB1
+
+Initialize the database after Oracle is healthy:
+
+```bash
+ORACLE_CONTAINER=university_oracle DB_USER=uni_admin DB_PASS=change_me bash database/init_demo.sh
+```
+
+### Manual Run
+
+1. Start Oracle 21c XE.
+2. Initialize schema and seed data.
+3. Start Spring Boot:
+
+```bash
+cd java-backend
+mvn spring-boot:run
+```
+
+4. Start the AI service:
+
+```bash
+python ai/ai_service.py
+```
+
+The application is available at http://localhost:5000.
+
+## Configuration
+
+Copy `.env.example` and provide real values. Do not commit secrets.
+
+| Variable | Purpose |
 |---|---|
-| Auth | POST /auth/login |
-| Students | GET/POST /students/, GET/PUT /students/{id} |
-| Courses | GET/POST /courses/, GET /courses/{id}/students |
-| Results | GET /results/student/{id}, POST /results/, GET /results/toppers |
-| Fees | GET /fees/student/{id}, GET /fees/defaulters, PUT /fees/{id}/pay |
-| Dashboard | GET /dashboard/summary, /at-risk, /timetable, /db-info |
-| Academics | GET /academics/cgpa/{id}, /full-transcript/{id}, /clubs, /graduation-status/{id} |
-| Hierarchy | GET /hierarchy/admin, /faculty-roles, /tutor/{id}/students, /achievements/* |
-| Counselling | GET /counselling/seat-matrix, /rounds, /applications, /student/{id}/admission |
-| Placements | GET /placements/, /placements/summary |
-| Grievances | GET/POST /grievances/, PUT /grievances/{id}/resolve |
-| Library | GET /library/student/{id}, /library/overdue |
-| Hostel | GET /hostel/, /hostel/student/{id} |
-| Events | GET /events/, POST /events/{id}/register |
-| Transport | GET /transport/routes, /transport/student/{id} |
-| Medical | GET /medical/student/{id} |
-| Principal | GET /principal/overview, /principal/financial-summary |
-| AI | GET /ai/predict/{id}, /ai/predict/all, POST /ai/chat |
+| `DB_URL` | Oracle JDBC URL |
+| `DB_USER` | Oracle application user |
+| `DB_PASS` | Oracle application password |
+| `AI_SERVICE_URL` | Spring-to-AI service URL |
+| `ORACLE_PWD` | Oracle container system password |
 
-## Database — 46 Tables
+## Testing
 
-Core: students, faculty, departments, courses, enrollments, exam_results, internal_marks, fees, attendance, timetable
+```bash
+mvn -f java-backend/pom.xml test
+pytest -q tests
+```
 
-Academic: graduation_requirements, arrears, clubs, club_memberships, academic_counselling
+GitHub Actions executes both Java and Python checks on pushes and pull requests.
 
-Admission: admission_applications, counselling_rounds, seat_matrix, seat_allotments, document_verification
+## Repository Structure
 
-Hierarchy: college_admin, faculty_roles, tutor_assignments, faculty_workload
+```text
+java-backend/       Spring Boot API and served static UI
+ai/                 Risk prediction and rule-based chatbot microservice
+database/           Oracle schema, seeds, procedures, triggers, views and cursors
+docs/               Demo and database documentation
+.github/workflows/  CI configuration
+```
 
-Achievements: student_achievements, faculty_achievements, dept_achievements, gate_registrations
+## Security Status
 
-Services: hostel_allotments, library_transactions, placements, grievances, events, event_registrations, scholarships, notifications, bus_routes, bus_allocations, faculty_salary, medical_records, exam_schedule, faculty_leave, student_transfers, user_credentials, ai_risk_scores, audit_log
-# smart-university-erp
+- Passwords use BCrypt-compatible hashes.
+- Existing plaintext demo records are migrated at successful login.
+- API routes require a server-side authenticated session.
+- CORS is restricted to configured local origins.
+- Login, database, and production secrets must be managed externally outside source control.
+
+## AI/ML Notes
+
+The risk predictor uses a small synthetic training set for demonstration. It is not a clinically or academically validated decision system. A production version should use historical, governed, privacy-protected university data, cross-validation, fairness review, drift monitoring, and a human review workflow.
+
+## Current Engineering Roadmap
+
+- JWT/service-to-service authentication option
+- Student-level endpoint authorization beyond role checks
+- PostgreSQL-compatible test profile or Oracle Testcontainers
+- Flyway/Liquibase migrations
+- React dashboard migration
+- Retrained ML model with verified historical outcomes
+- Audit dashboards and API observability
+
+## License
+
+This project is intended for educational and portfolio use.

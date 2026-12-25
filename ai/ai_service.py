@@ -8,7 +8,7 @@ import sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 app = Flask(__name__)
-CORS(app, resources={r"/api/*": {"origins": "*"}})
+CORS(app, resources={r"/api/*": {"origins": ["http://localhost:5000", "http://127.0.0.1:5000"]}})
 
 # ── RISK PREDICTION ────────────────────────────────────────────────────────
 
@@ -16,7 +16,7 @@ CORS(app, resources={r"/api/*": {"origins": "*"}})
 def predict_student(student_id):
     try:
         from ai.risk_predictor import predict_risk
-        from backend.db import execute_query
+        from ai.db import execute_query
         rows = execute_query("""
             SELECT s.semester,
                    (SELECT ROUND(AVG(er.marks_obtained),2) FROM exam_results er
@@ -48,7 +48,7 @@ def predict_student(student_id):
 def predict_all():
     try:
         from ai.risk_predictor import predict_risk
-        from backend.db import execute_query
+        from ai.db import execute_query
         students = execute_query("""
             SELECT s.student_id, s.roll_no, s.first_name||' '||s.last_name AS student_name,
                    d.dept_name, s.semester,
@@ -96,7 +96,7 @@ def chat():
 def summary(student_id):
     try:
         from ai.risk_predictor import predict_risk
-        from backend.db import execute_query
+        from ai.db import execute_query
         rows = execute_query("""
             SELECT s.semester,
                    (SELECT ROUND(AVG(er.marks_obtained),2) FROM exam_results er
@@ -136,4 +136,4 @@ def summary(student_id):
 
 if __name__ == '__main__':
     print("Starting AI Microservice on port 5001")
-    app.run(host='0.0.0.0', port=5001, debug=True)
+    app.run(host='0.0.0.0', port=5001, debug=False)

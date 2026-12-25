@@ -1,8 +1,17 @@
 package com.university.controller;
 
 import com.university.util.JdbcUtil;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.context.SecurityContext;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
 import org.springframework.web.bind.annotation.*;
+
 import java.util.*;
 
 @RestController
@@ -10,10 +19,13 @@ import java.util.*;
 public class AuthController {
 
     private final JdbcUtil db;
+    private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
+
     public AuthController(JdbcUtil db) { this.db = db; }
 
     @PostMapping("/login")
-    public ResponseEntity<Map<String, Object>> login(@RequestBody Map<String, Object> data) {
+    public ResponseEntity<Map<String, Object>> login(@RequestBody Map<String, Object> data,
+                                                      HttpServletRequest request) {
         String username = String.valueOf(data.getOrDefault("username", "")).trim();
         String password = String.valueOf(data.getOrDefault("password", "")).trim();
 
@@ -23,17 +35,35 @@ public class AuthController {
 
         Optional<Map<String, Object>> userOpt = db.queryOne("""
             SELECT * FROM user_credentials
-            WHERE username=? AND password_hash=? AND is_active=1
-        """, username, password);
+            WHERE username=? AND is_active=1
+        """, username);
 
         if (userOpt.isEmpty()) {
             return ResponseEntity.status(401).body(Map.of("error", "Invalid credentials"));
         }
 
         Map<String, Object> user = userOpt.get();
+        String storedPassword = String.valueOf(user.get("password_hash") == null ? "" : user.get("password_hash"));
+
+        boolean matches;
+        if (storedPassword.startsWith("$2")) {
+            matches = passwordEncoder.matches(password, storedPassword);
+        } else {
+            // One-time compatibility path for existing demo databases.
+            matches = storedPassword.equals(password);
+            if (matches) {
+                db.update("UPDATE user_credentials SET password_hash=? WHERE username=?",
+                        passwordEncoder.encode(password), username);
+            }
+        }
+
+        if (!matches) {
+            return ResponseEntity.status(401).body(Map.of("error", "Invalid credentials"));
+        }
+
         db.update("UPDATE user_credentials SET last_login=SYSTIMESTAMP WHERE username=?", username);
 
-        String role = (String) user.get("role");
+        String role = String.valueOf(user.get("role"));
         Object refId = user.get("ref_id");
         Map<String, Object> response = new HashMap<>();
         response.put("success", true);
@@ -62,6 +92,25 @@ public class AuthController {
             response.put("name", username);
         }
 
+        var authorities = List.of(new SimpleGrantedAuthority("ROLE_" + role.toUpperCase(Locale.ROOT)));
+        var authentication = new UsernamePasswordAuthenticationToken(username, null, authorities);
+        SecurityContext context = SecurityContextHolder.createEmptyContext();
+        context.setAuthentication(authentication);
+        SecurityContextHolder.setContext(context);
+
+        HttpSession session = request.getSession(true);
+        session.setAttribute(HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY, context);
+
         return ResponseEntity.ok(response);
+    }
+
+    @PostMapping("/logout")
+    public ResponseEntity<Map<String, Object>> logout(HttpServletRequest request) {
+        HttpSession session = request.getSession(false);
+        if (session != null) {
+            session.invalidate();
+        }
+        SecurityContextHolder.clearContext();
+        return ResponseEntity.ok(Map.of("success", true));
     }
 }

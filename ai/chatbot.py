@@ -4,7 +4,7 @@ Rule-based NLP chatbot that queries the Oracle database
 to answer student/faculty questions in natural language.
 """
 import re
-from backend.db import execute_query
+from ai.db import execute_query
 
 # Intent patterns
 INTENTS = [
